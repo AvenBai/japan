@@ -1,0 +1,2536 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="从1945年到2026年，通过36幕动画了解日本战后的政治、经济与社会变迁。">
+  <title>日本战后史 · 1945—2026</title>
+  <style>
+    /* Page and typography */
+    :root {
+      color-scheme: dark;
+      --page: #101113;
+      --panel: #171719;
+      --text: #f7efe4;
+      --muted: #b9afa3;
+      --line: rgba(240, 224, 203, .17);
+      --red: #fa795d;
+      --dark-ink: #171110;
+      --accent: #ee8968;
+      --rail: clamp(18px, 5vw, 78px);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+      font-synthesis: none;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background:
+        radial-gradient(ellipse at 92% 0%, #24201c 0, transparent 34rem),
+        var(--page);
+      color: var(--text);
+    }
+    a { color: inherit; }
+    button, select, input { font: inherit; }
+    button, select { -webkit-tap-highlight-color: transparent; }
+    button { cursor: pointer; }
+    button:disabled { cursor: default; }
+    :focus-visible { outline: 2px solid var(--red); outline-offset: 4px; }
+    .wrap { width: min(1440px, 100%); padding-inline: var(--rail); margin-inline: auto; }
+    .number { font-variant-numeric: tabular-nums; }
+    h1, h2, h3, p, figure { margin: 0; }
+    h1, h2, h3 { text-wrap: balance; }
+    .serif {
+      font-family: "Songti SC", "Noto Serif CJK SC", "SimSun", "Georgia", serif;
+    }
+
+    /* Masthead */
+    .masthead { border-bottom: 1px solid var(--line); }
+    .masthead .wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 58px;
+      gap: 1em;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: .75rem;
+      font-size: 14px;
+      font-weight: 650;
+      text-decoration: none;
+    }
+    .brand-mark {
+      width: 23px;
+      aspect-ratio: 1;
+      display: inline-block;
+      border-radius: 50%;
+      background: linear-gradient(to bottom, var(--red) 0 54%, transparent 54% 65%, var(--red) 65% 78%, transparent 78% 87%, var(--red) 87%);
+    }
+    .masthead nav { display: flex; align-items: center; gap: clamp(18px, 4vw, 36px); }
+    .masthead nav a {
+      padding-block: .65em;
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 14px;
+    }
+    .masthead nav a:hover { color: var(--text); }
+    .intro {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 16px;
+      padding: clamp(24px, 3vw, 43px) 0 clamp(18px, 2.25vw, 29px);
+    }
+    .intro h1 {
+      font-size: clamp(36px, 5.4vw, 69px);
+      line-height: 1.08;
+      letter-spacing: -.07em;
+      font-weight: 750;
+    }
+    .intro-range, .scene-index, .chapter-span, .time, .canvas-credit {
+      font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+      font-variant-numeric: tabular-nums;
+    }
+    .intro-range { color: var(--red); font-size: clamp(12px, 1.2vw, 15px); letter-spacing: .13em; margin-bottom: .85em; }
+    .intro-meta { color: var(--muted); font-size: 13px; line-height: 1.7; text-align: right; }
+    .intro-meta strong { color: var(--text); font-weight: 600; }
+
+    /* Screen and captions */
+    .film { border: 1px solid var(--line); background: var(--panel); }
+    .stage {
+      position: relative;
+      isolation: isolate;
+      display: grid;
+      grid-template-columns: minmax(0, .82fr) minmax(0, 1.62fr);
+      align-items: center;
+      overflow: hidden;
+      min-height: clamp(275px, 31vw, 442px);
+      background: #161617;
+    }
+    .stage::before, .stage::after { content: ""; position: absolute; inset: 0; pointer-events: none; z-index: -1; }
+    .stage::before {
+      background: radial-gradient(ellipse at 73% 40%, color-mix(in srgb, var(--accent) 18%, #161617) 0, transparent 67%);
+      transition: background .55s ease;
+    }
+    .stage::after {
+      opacity: .20;
+      background-image: radial-gradient(circle, #c9b59b 0 .5px, transparent .7px);
+      background-size: 9px 9px;
+      mask-image: linear-gradient(to right, transparent, #000 28%, #000 86%, transparent);
+    }
+    .stage-copy {
+      position: relative;
+      z-index: 2;
+      min-width: 0;
+      padding: clamp(22px, 4vw, 60px) 0 clamp(22px, 4vw, 60px) clamp(22px, 4vw, 57px);
+    }
+    .chapter-flag {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      color: var(--muted);
+      font-size: clamp(12px, 1.15vw, 15px);
+      line-height: 1.4;
+    }
+    .chapter-flag::before { content: ""; width: 15px; height: 1px; flex: 0 0 auto; background: var(--accent); }
+    .scene-year {
+      display: block;
+      color: var(--accent);
+      font-family: "Georgia", "Times New Roman", serif;
+      font-size: clamp(61px, 10vw, 152px);
+      font-weight: 400;
+      letter-spacing: -.087em;
+      line-height: .97;
+      margin: .09em 0 .12em -.043em;
+      white-space: nowrap;
+    }
+    .stage h2 {
+      font-size: clamp(22px, 3vw, 44px);
+      font-weight: 700;
+      line-height: 1.18;
+      letter-spacing: -.055em;
+      color: var(--text);
+    }
+    .stage-art { position: relative; margin-block: 8px; min-width: 0; align-self: stretch; display: grid; place-items: center; }
+    .stage-art canvas { display: block; width: min(100%, 747px); height: auto; aspect-ratio: 1000 / 570; }
+    .canvas-credit {
+      position: absolute;
+      right: 12px;
+      bottom: 3px;
+      color: var(--muted);
+      font-size: 10px;
+      line-height: 1.2;
+      text-decoration: none;
+    }
+    .canvas-credit:hover { text-decoration: underline; }
+    .caption {
+      display: grid;
+      grid-template-columns: max-content minmax(0, 1fr);
+      align-items: baseline;
+      gap: clamp(10px, 2.4vw, 34px);
+      min-height: 107px;
+      padding: clamp(14px, 2.25vw, 23px) clamp(16px, 3vw, 39px);
+      background: #1b1919;
+      border-top: 1px solid var(--line);
+    }
+    .scene-index { font-size: 12px; color: var(--red); align-self: start; padding-top: 4px; white-space: nowrap; }
+    .caption p { color: #e4d9cb; font-size: clamp(14px, 1.32vw, 17px); line-height: 1.82; max-width: 108ch; }
+
+    /* Transport */
+    .transport { padding: 12px clamp(15px, 3vw, 39px) 15px; border-top: 1px solid var(--line); }
+    .scrub {
+      position: relative;
+      z-index: 0;
+      display: grid;
+      align-items: center;
+      min-height: 24px;
+    }
+    .scrub-segments { position: absolute; inset-inline: 0; top: 11px; pointer-events: none; display: flex; gap: 3px; }
+    .scrub-segments span { height: 3px; position: relative; background: #504945; }
+    .scrub-segments span::before {
+      position: absolute;
+      content: "";
+      inset: 0;
+      background: var(--red);
+      transform-origin: left;
+      transform: scaleX(var(--progress, 0));
+    }
+    .seek {
+      appearance: none;
+      -webkit-appearance: none;
+      position: relative;
+      display: block;
+      width: 100%;
+      height: 24px;
+      margin: 0;
+      background: transparent;
+      cursor: pointer;
+      touch-action: pan-y;
+    }
+    .seek::-webkit-slider-runnable-track { height: 3px; background: transparent; }
+    .seek::-webkit-slider-thumb {
+      appearance: none;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      margin-top: -5px;
+      background: #ffe0cf;
+      box-shadow: 0 0 0 2px #171719;
+    }
+    .seek::-moz-range-track { height: 3px; background: transparent; }
+    .seek::-moz-range-thumb { width: 12px; height: 12px; border-radius: 50%; border: 0; background: #ffe0cf; }
+    .transport-row { display: flex; flex-wrap: wrap; align-items: center; gap: clamp(5px, 1.4vw, 17px); margin-top: 5px; }
+    .time { color: var(--muted); font-size: 12px; white-space: nowrap; }
+    .time-current { color: var(--text); }
+    .control {
+      display: inline-flex;
+      min-width: 40px;
+      min-height: 40px;
+      justify-content: center;
+      align-items: center;
+      border: 1px solid var(--line);
+      background: transparent;
+      color: var(--text);
+      padding: .43em .68em;
+      border-radius: 4px;
+    }
+    .control:hover:not(:disabled), .speed:hover { border-color: var(--muted); }
+    .control:disabled { opacity: .35; }
+    .play {
+      border-color: transparent;
+      background: var(--red);
+      color: var(--dark-ink);
+      font-size: 14px;
+      font-weight: 700;
+      padding: .4em .85em;
+      min-width: 87px;
+      gap: .6em;
+    }
+    .play:hover:not(:disabled) { background: #ff967f; border-color: transparent; }
+    .play-icon { display: inline-block; width: 11px; height: 12px; position: relative; }
+    .play-icon::before {
+      content: "";
+      display: block;
+      border-left: 10px solid currentColor;
+      border-top: 6px solid transparent;
+      border-bottom: 6px solid transparent;
+    }
+    .play[data-playing="true"] .play-icon::before {
+      border: 0;
+      width: 4px;
+      height: 11px;
+      background: currentColor;
+      box-shadow: 7px 0 0 currentColor;
+    }
+    .chevron { display: block; width: 8px; height: 8px; border-top: 1.5px solid; border-right: 1.5px solid; }
+    .previous .chevron { transform: rotate(-135deg); margin-left: 4px; }
+    .next .chevron { transform: rotate(45deg); margin-right: 4px; }
+    .sound-controls {
+      margin-inline-start: auto;
+      display: inline-flex;
+      gap: 10px;
+      align-items: center;
+    }
+    .sound-toggle {
+      gap: 9px;
+      font-size: 13px;
+      white-space: nowrap;
+      min-width: 88px;
+      background: transparent;
+    }
+    .sound-glyph {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      height: 17px;
+      color: var(--red);
+    }
+    .sound-glyph i {
+      width: 2px;
+      height: 6px;
+      border-radius: 2px;
+      background: currentColor;
+      transition: height .18s ease;
+    }
+    .sound-glyph i:nth-child(2) { height: 16px; }
+    .sound-glyph i:nth-child(3) { height: 10px; }
+    .sound-toggle[aria-pressed="false"] .sound-glyph i { height: 2px; color: var(--muted); }
+    .volume { width: clamp(64px, 8vw, 106px); height: 32px; margin: 0; accent-color: var(--red); cursor: pointer; }
+    .speed-label { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: 13px; }
+    .speed { min-height: 36px; color: var(--text); background: var(--panel); border: 1px solid var(--line); border-radius: 4px; padding: 4px 6px; }
+    .screen-reader {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    /* Chapters and sources */
+    .chapter-section { padding-block: clamp(30px, 5vw, 64px) 0; scroll-margin-top: 24px; }
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 15px;
+      padding-bottom: 14px;
+    }
+    .section-head h2 { font-size: clamp(23px, 3.1vw, 36px); letter-spacing: -.055em; }
+    .section-head p { color: var(--muted); font-size: 13px; }
+    .chapter-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      border-inline-start: 1px solid var(--line);
+      border-top: 1px solid var(--line);
+    }
+    .chapter-grid button {
+      text-align: start;
+      min-width: 0;
+      min-height: 103px;
+      color: var(--text);
+      background: #161617;
+      border: 0;
+      border-inline-end: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      padding: clamp(13px, 2.1vw, 23px);
+      display: grid;
+      align-content: center;
+      gap: 8px;
+      transition: background .22s ease;
+    }
+    .chapter-grid button[aria-current="true"] { background: color-mix(in srgb, var(--chapter-color) 15%, #161617); box-shadow: inset 0 2px var(--chapter-color); }
+    .chapter-grid button:hover { background: color-mix(in srgb, var(--chapter-color) 18%, #161617); }
+    .chapter-span { color: var(--chapter-color); font-size: 12px; }
+    .chapter-name { font-size: clamp(14px, 1.4vw, 17px); line-height: 1.45; font-weight: 650; text-wrap: balance; }
+    .sources { margin-block: 31px 26px; border-block: 1px solid var(--line); scroll-margin-top: 24px; }
+    .sources summary { padding: 16px 0; cursor: pointer; }
+    .sources summary::marker { color: var(--red); }
+    .source-detail { padding: 0 0 24px 17px; }
+    .source-detail p { color: var(--muted); font-size: 14px; }
+    .source-detail ul { margin-bottom: 0; display: flex; flex-wrap: wrap; gap: 8px 28px; padding-left: 17px; }
+    .source-detail li { font-size: 14px; line-height: 1.55; }
+    .source-detail a { color: #f9d6c8; text-underline-offset: 2px; }
+    footer { color: var(--muted); font-size: 12px; padding-bottom: 32px; }
+    @media (max-width: 780px) {
+      .chapter-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    @media (max-width: 600px) {
+      .masthead .wrap { min-height: 54px; }
+      .intro { align-items: start; }
+      .intro-meta { align-self: end; max-width: 10em; }
+      .stage { grid-template-columns: minmax(0, 1fr); }
+      .stage-copy { padding: 15px 18px 0; display: grid; grid-template-columns: max-content minmax(0, 1fr); align-items: end; column-gap: 14px; }
+      .chapter-flag { grid-column: 1 / -1; margin-bottom: 7px; }
+      .scene-year { font-size: clamp(49px, 12vw, 77px); margin: 0 0 .08em -.04em; }
+      .stage h2 { padding-bottom: .26em; font-size: clamp(18px, 4.3vw, 28px); }
+      .stage-art { margin-block: 0 8px; }
+      .caption { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+      .caption p { line-height: 1.72; }
+      .chapter-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .chapter-grid button { min-height: 81px; }
+      .canvas-credit { right: 10px; bottom: 0; }
+    }
+    @media (max-width: 370px) {
+      :root { --rail: 13px; }
+      .intro { gap: 10px; }
+      .intro h1 { font-size: 33px; }
+      .intro-meta { font-size: 11px; }
+      .transport { padding-inline: 10px; }
+      .time { font-size: 11px; }
+    }
+    @media (max-width: 665px) {
+      .transport-row { display: grid; grid-template-columns: auto auto auto 1fr auto; gap: 6px; }
+      .sound-controls { grid-area: 2 / 1 / 3 / 5; margin-inline-start: 0; }
+      .speed-label { grid-area: 2 / 5; }
+      .time { grid-area: 1 / 4 / 2 / 6; text-align: end; }
+      .volume { width: min(31vw, 140px); }
+      .speed-label span { display: none; }
+      .play { min-width: 74px; }
+    }
+    @media (min-width: 601px) and (max-height: 800px) {
+      .intro { padding-block: 24px 20px; }
+      .intro h1 { font-size: clamp(36px, 5.4vw, 57px); }
+      .stage { min-height: clamp(265px, 45vh, 360px); }
+      .stage-art canvas { width: min(100%, 77vh, 644px); }
+    }
+    @media (pointer: coarse) {
+      .control, .speed { min-height: 44px; }
+      .seek { height: 34px; }
+      .scrub-segments { top: 16px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="masthead">
+    <div class="wrap">
+      <a href="#top" class="brand"><span class="brand-mark" aria-hidden="true"></span>日本战后史</a>
+      <nav aria-label="页面导航">
+        <a href="#chapters">章节</a>
+        <a href="#sources" id="jump-sources">史料</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap" id="top">
+    <section class="intro" aria-label="片头">
+      <div>
+        <p class="intro-range">1945 — 2026</p>
+        <h1 class="serif">日本战后史</h1>
+      </div>
+      <p class="intro-meta"><strong>12 章 · 36 幕</strong><br>约 13 分钟</p>
+    </section>
+
+    <figure class="film" aria-labelledby="scene-title">
+      <div class="stage" id="film-stage">
+        <div class="stage-copy" id="stage-copy">
+          <p class="chapter-flag" id="scene-chapter">占领与重建</p>
+          <span class="scene-year number" id="scene-year">1945</span>
+          <h2 class="serif" id="scene-title" aria-live="polite">投降与占领</h2>
+        </div>
+        <div class="stage-art" id="stage-art">
+          <canvas role="img" aria-label="战后日本地图" width="1000" height="570">地图和动画由场景字幕解释。</canvas>
+          <a class="canvas-credit" id="map-credit" href="https://www.naturalearthdata.com/downloads/110m-cultural-vectors/110m-admin-0-countries/" target="_blank" rel="noopener">现代底图 · Natural Earth</a>
+        </div>
+      </div>
+      <div class="transport">
+        <div class="scrub">
+          <div class="scrub-segments" id="scrub-segments" aria-hidden="true"></div>
+          <label class="screen-reader" for="seek">全片进度</label>
+          <input type="range" class="seek" id="seek" min="0" max="1000" value="0" step="1" disabled>
+        </div>
+        <div class="transport-row">
+          <button type="button" class="control play" id="play" disabled><span class="play-icon" aria-hidden="true"></span><span id="play-label">播放</span></button>
+          <button type="button" class="control previous" id="previous" aria-label="上一幕" disabled><span class="chevron" aria-hidden="true"></span></button>
+          <button type="button" class="control next" id="next" aria-label="下一幕" disabled><span class="chevron" aria-hidden="true"></span></button>
+          <p class="time" aria-hidden="true"><span class="time-current" id="time-current">0:00</span> / <span id="time-total">12:55</span></p>
+          <div class="sound-controls">
+            <button type="button" class="control sound-toggle" id="sound" aria-label="音效" aria-pressed="true">
+              <span class="sound-glyph" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+              <span id="sound-label">音效开</span>
+            </button>
+            <input type="range" class="volume" id="volume" min="0" max="100" step="1" value="65" aria-label="音效音量">
+          </div>
+          <label class="speed-label"><span>速度</span><select class="speed" id="speed" aria-label="播放速度">
+            <option value="1" selected>1×</option>
+            <option value="1.5">1.5×</option>
+            <option value="2">2×</option>
+          </select></label>
+        </div>
+      </div>
+      <noscript><p class="caption">请在支持 JavaScript 的浏览器中打开播放。</p></noscript>
+      <figcaption class="caption">
+        <span class="scene-index" id="scene-index">01 / 36</span>
+        <p id="scene-caption">1945年8月，广岛、长崎遭到原子弹轰炸，苏联对日参战。9月，日本签署投降书，在亚洲的殖民帝国瓦解。美国主导的盟军占领日本，解除军队武装，并通过日本政府推行改革。随后举行的东京审判追究主要战犯的责任。</p>
+      </figcaption>
+    </figure>
+
+    <section class="chapter-section" aria-labelledby="chapters-heading" id="chapters">
+      <div class="section-head">
+        <h2 class="serif" id="chapters-heading">章节目录</h2>
+        <p id="current-chapter">第 1 章</p>
+      </div>
+      <div class="chapter-grid" id="chapter-grid"></div>
+    </section>
+
+    <details class="sources" id="sources">
+      <summary>本章史料与数据</summary>
+      <div class="source-detail">
+        <p id="chapter-description"></p>
+        <ul id="sources-list"></ul>
+      </div>
+    </details>
+    <footer>史实更新至 2026 年 12 月 11 日 · 地图与场景为动画示意</footer>
+  </main>
+
+  <script type="application/json" id="story-data">[{"kicker":"占领与重建","title":"在废墟中重设国家制度","years":"1945–1952","start":1945,"end":1952,"lead":"日本帝国战败后，美国主导的盟军占领重塑了日本的制度，东亚冷战随后加快了经济复苏。","scenes":[{"year":1945,"label":"投降与占领","text":"1945年8月，广岛、长崎遭到原子弹轰炸，苏联对日参战。9月，日本签署投降书，在亚洲的殖民帝国瓦解。美国主导的盟军占领日本，解除军队武装，并通过日本政府推行改革。随后举行的东京审判追究主要战犯的责任。"},{"year":1947,"label":"新宪法与社会改革","text":"1946年，女性首次参加日本国会众议院选举。1947年施行的新宪法确立国民主权，把天皇定位为国家象征，第九条规定放弃战争。农地改革把大批原由地主掌握的农地转给佃农，占领当局同时推动财阀解体与劳动立法。"},{"year":1950,"label":"朝鲜战争带来特需","text":"冷战加剧后，美方把占领重点转向经济复苏。朝鲜战争爆发，日本成为联合国军的重要物资供应地，美军采购卡车、钢材和毛毯等物资，带动工厂订单与出口。到1952年，日本实际国民生产总值回到1935年的水平。"}],"sources":[{"label":"美国国务院史料馆｜盟军占领与日本重建","url":"https://history.state.gov/milestones/1945-1952/japan-reconstruction"},{"label":"日本国会图书馆｜战后首次大选","url":"https://www.ndl.go.jp/modern/e/cha5/description05.html"},{"label":"日本国会图书馆｜日本国宪法原文","url":"https://www.ndl.go.jp/constitution/e/etc/c01.html"},{"label":"日本内阁府｜战后复苏与结构改革","url":"https://www5.cao.go.jp/j-j/wp/wp-je00/wp-je00-0020j.html"},{"label":"美国国家档案馆｜日本投降书","url":"https://www.archives.gov/milestone-documents/surrender-of-japan"}]},{"kicker":"主权与安保","title":"独立后的日本如何安排安全","years":"1952–1960","start":1952,"end":1960,"lead":"日本恢复主权后保留了美军基地，国内则在建立议会政治的同时争论日美同盟应走多远。","scenes":[{"year":1952,"label":"占领结束，基地留下","text":"4月28日，《旧金山和约》生效，盟军占领结束，日本恢复主权。同期生效的旧《日美安全保障条约》允许美军继续驻扎，冲绳仍由美国施政。日本在1954年成立陆上、海上与航空自卫队，在宪法第九条的框架下发展防卫力量。"},{"year":1955,"label":"五五年体制形成","text":"日本社会党两派先行合流，随后自由党与日本民主党合并为自由民主党。此后形成自民党长期执政、社会党为主要反对党的格局，通常称为“五五年体制”。1956年，日本与苏联恢复邦交，并于同年12月加入联合国。"},{"year":1960,"label":"安保条约与街头抗议","text":"岸信介内阁推动修订《日美安全保障条约》，规定一方在日本施政区域遭到武力攻击时，双方依各自宪法程序应对，并允许美军继续使用基地。修约程序和日本可能卷入美国战争的担忧引发大规模抗议。新条约于6月生效，岸信介随后辞职。"}],"sources":[{"label":"日本外务省外交史料馆｜旧日美安保条约","url":"https://www.mofa.go.jp/mofaj/ms/da/page24_001795.html"},{"label":"日本防卫省｜外交与防卫年表","url":"https://www.mod.go.jp/en/publ/w_paper/wp2020/pdf/R02nenpyo-sub.pdf"},{"label":"日本国会图书馆｜五五年体制形成","url":"https://www.ndl.go.jp/modern/cha6"},{"label":"麻省理工学院｜1960年安保抗议史料","url":"https://visualizingcultures.mit.edu/tokyo_1960/anp2_essay02.html"}]},{"kicker":"高度增长","title":"工业大国的崛起与代价","years":"1960–1973","start":1960,"end":1973,"lead":"投资、技术引进和消费扩张推动日本跻身工业强国，空气和水污染也成为迫切的社会问题。","scenes":[{"year":1964,"label":"东京奥运与新干线","text":"池田勇人内阁在1960年推出国民收入倍增计划，定下十年内国民收入翻番的目标。电视机、洗衣机和冰箱逐步进入家庭，国内消费拉动企业扩大生产。1964年，东京举办奥运会，东海道新干线同年开通，让东京与大阪之间有了高速铁路。"},{"year":1968,"label":"经济跃升与公害","text":"日本的名义国民生产总值超过西德，成为仅次于美国的第二大市场经济体。重化工业的快速扩张也让污染加剧，水俣病、四日市哮喘等公害重创居民生活。患者与居民提起诉讼，日本政府已在1967年制定公害对策基本法。"},{"year":1972,"label":"冲绳施政权移交与中日建交","text":"5月，美国向日本移交冲绳的施政权，驻冲绳美军基地继续存在。9月，中日发表联合声明，建立外交关系。1973年第一次石油危机冲击严重依赖进口石油的日本，次年经济出现负增长，持续近二十年的高速增长告一段落。"}],"sources":[{"label":"日本内阁府｜高度增长的国内动力","url":"https://www5.cao.go.jp/j-j/wp/wp-je00/wp-je00-0020j.html"},{"label":"日本环境省｜公害、日常生活与经济年表","url":"https://www.env.go.jp/en/wpaper/2003/full.pdf#page=9"},{"label":"日本外务省｜冲绳移交与中日建交原件","url":"https://www.mofa.go.jp/mofaj/files/100529402.pdf#page=2"},{"label":"日本外交蓝皮书｜经济跃升与石油危机","url":"https://www.mofa.go.jp/policy/other/bluebook/1985/1985-3-1.htm"},{"label":"日本银行｜高度增长期实际增速","url":"https://www2.boj.or.jp/archive/en/announcements/press/koen_2010/ko1005b.htm"},{"label":"日本国土交通省｜1964年东海道新干线","url":"https://www.mlit.go.jp/english/policy_planning/load/chpt1-2-1.html"}]},{"kicker":"石油危机与产业转型","title":"从高增长到制造业领跑","years":"1973–1985","start":1973,"end":1985,"lead":"两次石油危机推高生产成本，迫使日本企业提高能源效率。增速降了下来，汽车等制造业的国际竞争力继续上升。","scenes":[{"year":1973,"label":"石油危机打断高增长","text":"中东战争后，石油产量削减，国际油价飙升。高度依赖进口石油的日本遭遇物价上涨，超市一度出现卫生纸抢购，1974财年实际经济转为负增长。政府随后建立石油储备，并在1979年制定节能法。"},{"year":1980,"label":"日本成为最大汽车生产国","text":"油价上涨提高了小型省油车在美国市场的吸引力，丰田、本田等厂商扩大了销路。1980年，日本汽车产量突破一千万辆，超过美国居世界首位。此前以钢铁、纺织为主的日美贸易摩擦，也逐渐转向汽车和家电。"},{"year":1981,"label":"贸易摩擦推动本地生产","text":"面对美国汽车业和政界的压力，日本从1981年起限制对美乘用车出口，初始上限为每年168万辆。与此同时，日本车企扩大在美投资，本田1982年开始在俄亥俄州生产乘用车，日本制造由出口整车逐步扩展至在海外设厂。"}],"sources":[{"label":"日本经济产业省｜石油危机与节能","url":"https://www.enecho.meti.go.jp/about/special/johoteikyo/history4shouwa2.html"},{"label":"日本财务省｜石油危机后的经济变化","url":"https://www.mof.go.jp/english/pri/publication/policy_1972-1990/Introduction.pdf#page=2"},{"label":"丰田汽车公司史｜出口摩擦与生产","url":"https://www.toyota-global.com/company/history_of_toyota/75years/text/leaping_forward_as_a_global_corporation/chapter1/section1/item1.html"},{"label":"本田公司史｜在美国生产乘用车","url":"https://global.honda/en/heritage/episodes/1980establishinghondaofamerica.html"},{"label":"日本汽车工业协会｜历年机动车产量","url":"https://www.jama.or.jp/library/publish/mioj/ebook/bookdata_e/book.pdf#page=7"},{"label":"合众国际社档案｜1980年日美机动车产量","url":"https://www.upi.com/Archives/1980/12/23/Japan-tops-US-as-worlds-largest-automaker/2075346395600/"}]},{"kicker":"日元升值与泡沫","title":"日元升值，资产价格飙升","years":"1985–1991","start":1985,"end":1991,"lead":"制造业竞争力达到高峰的同时，宽松信贷和资产升值预期互相强化，推动股价和地价迅速上涨。","scenes":[{"year":1985,"label":"广场协议后日元急升","text":"美国、日本、西德、法国和英国在纽约达成广场协议，协调干预外汇市场，推动美元贬值。一美元从协议前约兑240日元，降到三年后约兑127日元。日元升值给出口商带来压力，日本银行随后多次降息。"},{"year":1988,"label":"芯片领跑，信贷升温","text":"1988年，日本企业在全球半导体市场的份额超过一半。与此同时，在低利率和金融自由化背景下，银行把更多贷款投向房地产业。地价上涨抬高了抵押物估值，借款人更容易拿到贷款，新增资金又进一步推高地价。"},{"year":1989,"label":"股价见顶，地价随后转跌","text":"1989年最后一个交易日，日经225指数以38,915.87点收盘。日本银行当年开始加息，政府次年限制银行对房地产业的贷款。股市在1990年急跌，地价随后转跌，土地和股票曾经支撑起的借贷体系也随之动摇。"}],"sources":[{"label":"日本国际协力银行｜广场协议与日元升值","url":"https://www.jbic.go.jp/en/information/today/image/jtd_202311.pdf#page=7"},{"label":"世界银行｜日本半导体全球市场份额","url":"https://documents1.worldbank.org/curated/en/291071468040556431/pdf/372610v10JP0Kn1y01OFFICIAL0USE0ONY1.pdf#page=95"},{"label":"日本银行｜信贷与资产价格","url":"https://www.imes.boj.or.jp/research/papers/english/me19-s1-14.pdf"},{"label":"日经指数公司｜日经225历史纪录","url":"https://indexes.nikkei.co.jp/nkave/archives/file/nikkei_indexes_newsletter_vol51.pdf#page=1"}]},{"kicker":"泡沫破裂与社会震荡","title":"资产缩水，债务留了下来","years":"1991–2000","start":1991,"end":2000,"lead":"股价和地价下跌，把繁荣时期积累的债务变成长期负担。金融体系的修复用了多年，社会也经历了新的冲击。","scenes":[{"year":1991,"label":"资产缩水拖累投资","text":"房地产价格转跌后，土地抵押物贬值，借款企业的债务却没有跟着缩水。企业优先还债，压缩了招聘和投资。银行的坏账也不断增加，放贷能力减弱，使资产价格下跌的影响传到工厂、商店和家庭。"},{"year":1995,"label":"震灾、袭击与战争反思","text":"1月，阪神淡路大地震重创神户一带，超过6400人死亡或失踪，大批志愿者参与救援。3月，奥姆真理教制造东京地铁袭击。8月，战后五十周年之际，首相村山富市发表谈话，就日本的殖民统治和侵略给亚洲等地造成的损害表达反省与道歉。"},{"year":1999,"label":"银行注资与零利率","text":"1997年，多家大型金融机构相继倒闭，长期累积的坏账演变为金融危机。政府在1998年和1999年先后用公共资金补充主要银行资本。1999年2月，日本银行把隔夜拆借利率引导至接近零，以缓解通缩压力。"}],"sources":[{"label":"日本银行｜资产负债表与金融危机","url":"https://www.boj.or.jp/en/about/press/koen_2011/ko110506a.htm"},{"label":"日本政府防灾资料｜阪神淡路大地震","url":"https://www.bousai.go.jp/kohou/kouhoubousai/r06/112/special_01.html"},{"label":"日本公安调查厅｜1995年东京地铁袭击","url":"https://www.moj.go.jp/psia/25years_after_the_tokyo_subway_sarin_gas_attacks"},{"label":"日本银行｜银行注资与零利率","url":"https://www2.boj.or.jp/archive/en/announcements/press/koen_2000/ko0009b.htm"},{"label":"日本外务省｜战后五十周年村山谈话","url":"https://www.mofa.go.jp/announce/press/pm/murayama/9508.html"}]},{"kicker":"改革与政权轮替","title":"从处置坏账到选票换政府","years":"2001–2010","start":2001,"end":2010,"lead":"小泉政府试图让银行走出坏账困局，也把邮政改革交给选民裁决。四年后，同一套选举制度把自民党送下台。","scenes":[{"year":2001,"label":"小泉推进结构改革","text":"小泉纯一郎上任后，把清理银行不良贷款、放松管制和整顿财政列为改革重点。泡沫破裂多年后，企业还在还债，银行也背负大批逾期贷款。政府希望通过确认损失和处置坏账，让银行能重新给有增长潜力的企业放贷。"},{"year":2005,"label":"邮政改革引发提前大选","text":"日本邮政当时还办理储蓄和寿险，掌握大量家庭资金。参议院否决邮政民营化法案后，小泉解散众议院，把改革能否推进交给选民决定。自民党大胜，国会随后通过相关法案，日本邮政从2007年起按新体制运营。"},{"year":2009,"label":"民主党赢得众议院多数","text":"2008年全球金融危机重创日本出口和工业生产。次年，民主党在众议院480席中赢得308席，自民党获119席，鸠山由纪夫组阁。自民党曾在1993年因其他政党组建联盟而短暂失去政权，2009年则首次失去自1955年成立以来一直保持的众议院第一大党地位。"}],"sources":[{"label":"国际货币基金组织｜小泉时期的金融与结构改革","url":"https://www.imf.org/external/pubs/nft/2003/japan/index.htm"},{"label":"日本众议院｜2005年邮政民营化立法","url":"https://www.shugiin.go.jp/internet/itdb_annai.nsf/html/statics/ugoki/h17ugoki/01kokai/kokai.htm"},{"label":"日本参议院｜2009年众议院选举与组阁","url":"https://www.sangiin.go.jp/japanese/gianjoho/old_gaiyo/172/1720000.pdf#page=1"},{"label":"东京财团｜1993年与2009年政权轮替","url":"https://www.tokyofoundation.org/research/detail.php?id=118"},{"label":"日本银行｜2008年金融危机与日本出口","url":"https://www2.boj.or.jp/archive/en/announcements/press/koen_2009/ko0912d.htm"}]},{"kicker":"地震、海啸与福岛","title":"三重灾难改变能源选择","years":"2011–2012","start":2011,"end":2012,"lead":"东北近海地震引发海啸和核事故。沿海灾区要重建家园，全国也开始重新衡量核电在供电中的角色。","scenes":[{"year":2011,"label":"东北近海九级地震","text":"3月11日下午，东北外海发生9.0级地震，随后海啸冲击岩手、宫城、福岛等地的沿岸城镇。住宅、道路和渔港遭到重创，灾害造成约2万人死亡、约2500人失踪，全国一度有超过47万人撤离。"},{"year":2011,"label":"福岛第一核电站事故","text":"地震发生后，福岛第一核电站在运行的机组自动停机，海啸随后淹没备用电源，致使多台机组失去冷却。1至3号机组发生堆芯熔毁。放射性物质释放后，周边居民被要求疏散，能否返乡成为许多家庭长期面对的问题。"},{"year":2012,"label":"重建启动，核电骤降","text":"日本成立复兴厅，协调灾区住房、基础设施和产业恢复。核电站陆续停机，全国发电量中的核电占比从2010财年的25.1%降至2012财年的1.5%，2014财年一度为零，之后部分机组逐步恢复运行。"}],"sources":[{"label":"日本复兴厅｜灾情与疏散数据","url":"https://www.reconstruction.go.jp/english/topics/GEJE/"},{"label":"日本环境省｜福岛第一核电站事故经过","url":"https://www.env.go.jp/en/chemi/rhm/basic-info/2024/06-01-03.html"},{"label":"日本复兴厅｜2012年起的重建与安置","url":"https://www.reconstruction.go.jp/english/topics/Progress_to_date/250407_c2_s1.pdf#page=21"},{"label":"日本能源白皮书｜历年核电占比","url":"https://www.enecho.meti.go.jp/about/whitepaper/2022/pdf/whitepaper2022_all.pdf#page=92"},{"label":"美国地质调查局｜东北近海地震震中","url":"https://earthquake.usgs.gov/earthquakes/eventpage/usc0001xgp"}]},{"kicker":"安倍经济学与外交","title":"宽松货币与更主动的外交","years":"2012–2019","start":2012,"end":2019,"lead":"自民党在2012年底重掌政权。安倍政府尝试摆脱长期通缩，同时改变日本在同盟和区域贸易中的角色。","scenes":[{"year":2013,"label":"安倍经济学的三支箭","text":"安倍政府以大规模货币宽松、灵活的财政政策和促进增长的结构改革应对低增长。日本银行设定2%的通胀目标并扩大资产购买。此后女性就业率上升，托育扩容提供了支持，非正式就业和性别工资差距仍然突出。"},{"year":2015,"label":"安保法扩大自卫队任务","text":"国会通过安保法制。依照2014年内阁对宪法第九条的新解释，在日本生存受到威胁等严格条件下，日本可有限行使集体自卫权。政府希望加强同盟协作，反对者则担心自卫队卷入别国战争，国会外出现大规模抗议。"},{"year":2018,"label":"日本推动跨太平洋贸易协定","text":"美国于2017年退出原跨太平洋伙伴关系协定后，日本推动其余11个签署国达成新的CPTPP。协定在2018年底对首批批准的国家生效，为成员之间逐步减免关税并协调贸易规则，也让日本在亚太经贸规则的制定中发挥更大作用。"}],"sources":[{"label":"经合组织｜安倍经济学、劳动力参与和工资差距","url":"https://www.oecd.org/en/publications/oecd-economic-surveys-japan-2019_fd63f374-en/full-report/component-3.html"},{"label":"日本外务省｜2014年内阁决定与2015年安保法","url":"https://www.mofa.go.jp/fp/nsp/page1we_000084.html"},{"label":"路透社｜安保法通过与抗议","url":"https://www.investing.com/news/world-news/japan-government-pushes-bills-to-expand-military-role-despite-protests-362293"},{"label":"日本外交蓝皮书｜CPTPP谈判与生效","url":"https://www.mofa.go.jp/policy/other/bluebook/2025/en_html/chapter3/c030302.html"}]},{"kicker":"疫情与安全转向","title":"疫情冲击与安保转向","years":"2020–2022","start":2020,"end":2022,"lead":"疫情打断了跨境交流。奥运延期后，日本陆续重开国门，同时调整了国家安全战略。","scenes":[{"year":2020,"label":"疫情打断跨境往来","text":"新冠疫情暴发后，日本限制入境，国际旅行大幅减少。3月，日本与国际奥委会宣布把东京奥运会延到2021年，保留“东京2020”的名称。对于此前持续吸引外国游客的日本，边境限制让航空、住宿和零售业面临客流骤降。"},{"year":2021,"label":"东京奥运延期一年举行","text":"7月，延期一年的东京奥运会开幕。为控制疫情，东京等地的赛场大多没有现场观众。奥运会如期完成了延期后的赛程，但原先预期的国际观赛和旅游客流没有到来。日本随后逐步放宽入境限制，旅游业才开始复苏。"},{"year":2022,"label":"新版国家安全战略出台","text":"俄乌战争和东亚安全局势促使日本重新审视防卫政策。12月，岸田政府通过新版国家安全战略等三份文件，提出发展反击能力，并计划到2027财年把强化防卫及相关举措的预算规模提高到当时国内生产总值的约2%。"}],"sources":[{"label":"国际奥委会｜东京奥运会报告","url":"https://library.olympics.com/digitalCollection/DigitalCollectionAttachmentDownloadHandler.ashx?documentId=2874879&parentDocumentId=2874878&skipCopyright=true&skipWatermark=true#page=2"},{"label":"日本政府观光局｜疫情期间访日人数","url":"https://www.jnto.go.jp/news/20230118_monthly.pdf#page=2"},{"label":"日本防卫省｜2022年安保三文件","url":"https://www.mod.go.jp/en/d_policy/basis/index.html"},{"label":"日本政府｜防卫预算与政策目标","url":"https://www.japan.go.jp/kizuna/2023/02/decisions_in_foreign_and_security_policy.html"},{"label":"国际奥委会｜东京赛事观众安排","url":"https://www.olympics.com/ioc/news/joint-statement-on-spectator-capacities-at-the-olympic-games-tokyo-2020-2021-07-08"}]},{"kicker":"旅游复苏与政策转折","title":"重新开放后的经济调整","years":"2023–2024","start":2023,"end":2024,"lead":"日本重新迎来国际游客，央行退出负利率，熊本新晶圆厂也投产。三件事分别体现了需求、货币政策和制造业投资的变化。","scenes":[{"year":2023,"label":"外国游客重新涌入","text":"疫情边境措施放宽后，2023年访日外客回升到约2507万人次，2024年进一步达到约3687万人次，超过2019年的约3188万。住宿、交通和零售重新迎来客流。热门景区也要应对拥挤，以及游客活动对当地日常生活的影响。"},{"year":2024,"label":"日本银行结束负利率","text":"3月，日本银行认为工资和物价的良性循环出现迹象，结束负利率政策，并停止以收益率曲线控制作为货币政策框架的一部分。短期利率目标调整为0%至0.1%。政策重心开始从长期超宽松，转向根据通胀和工资变化调整利率。"},{"year":2024,"label":"熊本迎来晶圆制造投资","text":"台积电与索尼等合作在熊本投资的首座晶圆厂于2月举行开幕仪式，并于年底开始量产。新工厂把日本的材料、设备和客户接入新的本地制造项目。日本的半导体投资越来越依靠跨国分工，产业布局与八十年代的本土厂商主导格局已有很大不同。"}],"sources":[{"label":"日本政府观光局｜访日外客统计","url":"https://www.jnto.go.jp/news/press/20250115_monthly.html"},{"label":"日本银行｜2024年3月结束负利率","url":"https://www.boj.or.jp/en/mopo/mpmdeci/state_2024/k240319a.htm"},{"label":"台积电｜熊本晶圆厂开幕与投资","url":"https://pr.tsmc.com/chinese/news/3113"},{"label":"台积电年报｜熊本工厂量产时间","url":"https://investor.tsmc.com/static/annualReports/2024/english/index.html"}]},{"kicker":"当代日本","title":"人口收缩中的新阶段","years":"2025–2026","start":2025,"end":2026,"lead":"世博会和首位女性首相是这两年的醒目事件，人口普查则呈现了更缓慢、也更深远的变化。","scenes":[{"year":2025,"label":"大阪再度举办世博会","text":"大阪关西世博会于4月至10月举行。主办方公布的总入场约为2902万人次，其中不含通行证持有者的约为2558万。各国展馆和主题活动把讨论集中在医疗、科技与未来生活。大阪也由此再次成为日本举办大型国际展会的窗口。"},{"year":2025,"label":"日本迎来首位女性首相","text":"10月21日，高市早苗经国会指名出任首相，成为日本首位女性首相。2026年2月，她再次获国会指名。截至2026年12月11日，首相官邸公开记录仍列她为首相。战后长期由自民党主导的政坛，也由此出现了一个新的历史节点。"},{"year":2026,"label":"最新普查呈现人口收缩","text":"2026年发布的普查结果显示，2025年10月日本约有1.230亿居民，比2020年减少317万。65岁及以上居民占29.4%，外籍居民约384万，比上次普查增加近四成。随着劳动力和消费人口结构改变，地方服务、用工和养老制度都需要调整。"}],"sources":[{"label":"大阪关西世博会｜入场统计","url":"https://www.expo2025.or.jp/en/expo_data/"},{"label":"日本首相官邸｜高市早苗首次获指名","url":"https://japan.kantei.go.jp/104/actions/202510/21shimei.html"},{"label":"日本首相官邸｜2026年12月首相活动","url":"https://japan.kantei.go.jp/105/actions/202612/index.html"},{"label":"日本统计局｜2025年人口普查完整汇总","url":"https://www.stat.go.jp/english/info/news/20261130.html"},{"label":"日本参议院｜2026年2月首相指名","url":"https://www.sangiin.go.jp/eng/featurednews/2026/260218en.htm"},{"label":"《时代》｜日本首位女性首相","url":"https://time.com/article/2026/12/09/sanae-takaichi-japan-prime-minister-appearance-spending-controversy/"}]}]</script>
+  <script type="application/json" id="map-data">{"japan":{"width":480,"height":230,"land":"M304.9,0L304.7,6.9L298.7,0L304.9,0ZM295.6,0L290.1,9.5L288.6,0L295.6,0ZM251.5,0L250,4.4L236,21.6L222.1,38.4L215.4,46.8L201.6,55.1L195.1,55.3L188.6,48.5L174.7,58.8L173.1,63.4L173.1,63.4L171.7,61L171.6,53.8L176.9,53.5L178.4,36.6L175.6,24.2L184.5,19L197.1,21.6L204,7.2L205.6,0L251.5,0ZM173.1,63.4L173.1,63.4L173.1,63.4ZM171.7,61L173.1,63.4L169.2,62.6L164.7,67.3L161.6,72L162,81.9L156.7,84.9L154.8,87.3L150.9,91.3L144,93.5L139.5,97.2L139.2,103L138,104.5L142.2,106.6L148,112.4L146.5,115.6L142.1,116.5L134.8,117.1L130.8,123.1L126.1,122.6L125.5,123.8L120.5,121.3L119.2,123.8L116.2,124.8L115.8,122.4L113.2,121.2L110.4,119.1L113.2,113.3L115.7,111.7L114.7,109.3L117.4,102.1L116.7,99.9L110.6,98.5L105.8,94.9L114.2,86.2L125.6,78.8L132.7,69L137.6,73.4L146.5,73.9L144.9,66.6L160.9,60.6L165,52.7ZM125.5,123.8L126.1,122.6L130.8,123.1L134.8,117.1L142.1,116.5L146.5,115.6L148,112.4L156.9,127.9L159.5,136.3L159.6,151.1L155.7,158.1L146.3,160.5L138,165.7L128.7,166.8L127.6,159.9L129.5,150.4L124.9,137.1L132.6,134.9ZM33.1,0L27.7,3.2L20.2,13L4.4,18.8L0,22.1L0,0ZM0,22.1L4.4,18.8L20.2,13L27.7,3.2L33.1,0L205.6,0L205.6,0L204,7.2L197.1,21.6L184.5,19L175.6,24.2L178.4,36.6L176.9,53.5L171.6,53.8L171.7,61L165,52.7L160.9,60.6L144.9,66.6L146.5,73.9L137.6,73.4L132.7,69L125.6,78.8L114.2,86.2L105.8,94.9L91.3,98.8L83.7,105L72.6,108.7L78.1,102.5L75.9,97.3L84.1,88.2L78.6,81L69.6,85.9L57.9,95.3L51.6,103.9L41.4,104.6L36.2,110.8L41.6,119.7L50.1,121.9L50.4,127.7L58.6,131.5L70.2,122.2L79.4,127.3L86,127.6L87.7,134.4L73.1,138L68.2,145L58.2,151.4L52.9,160.2L64,167.2L68.1,179.4L74.4,190.7L81.4,200L81.2,209L74.8,212.3L77.2,218.7L83.3,222.4L82.1,230L0,230ZM287.9,104.9L278.4,118.2L278.5,131.7L274.6,142L276.4,148.4L271,157.4L257.8,163.3L239.7,164.1L224.9,178.3L218,173.5L217.6,164.2L199.6,166.9L187.3,172.8L175.2,173.1L185.7,182.2L178.8,203L172.1,208.1L167.1,203.4L169.7,192.4L163.1,188.8L158.9,180.4L168.7,176.6L174.1,168.7L184.5,162.2L192.1,153.6L212.7,149.8L223.7,152.4L234.6,129.6L241.4,135.8L256.6,122.8L262.5,117.7L269,101.4L267.2,86.3L271.6,77.6L282.6,75.1L288.2,94ZM316.1,38.8L323.4,32.7L325.7,48.8L310.4,52.6L301.3,66.6L285.1,57L279.4,72.3L268,72.5L266.5,58.6L271.7,47.8L282.7,47L285.7,27.1L288.8,15.6L300.9,30.9L308.8,35.7ZM189.6,178.3L195.3,170.9L201.2,172.3L205.4,167.1L213,169.8L214.3,174.1L208.5,181.6L204.3,177.6L198.9,180.5L196.2,187.7L189.5,184.2Z","home":"M287.9,104.9L278.4,118.2L278.5,131.7L274.6,142L276.4,148.4L271,157.4L257.8,163.3L239.7,164.1L224.9,178.3L218,173.5L217.6,164.2L199.6,166.9L187.3,172.8L175.2,173.1L185.7,182.2L178.8,203L172.1,208.1L167.1,203.4L169.7,192.4L163.1,188.8L158.9,180.4L168.7,176.6L174.1,168.7L184.5,162.2L192.1,153.6L212.7,149.8L223.7,152.4L234.6,129.6L241.4,135.8L256.6,122.8L262.5,117.7L269,101.4L267.2,86.3L271.6,77.6L282.6,75.1L288.2,94ZM316.1,38.8L323.4,32.7L325.7,48.8L310.4,52.6L301.3,66.6L285.1,57L279.4,72.3L268,72.5L266.5,58.6L271.7,47.8L282.7,47L285.7,27.1L288.8,15.6L300.9,30.9L308.8,35.7ZM189.6,178.3L195.3,170.9L201.2,172.3L205.4,167.1L213,169.8L214.3,174.1L208.5,181.6L204.3,177.6L198.9,180.5L196.2,187.7L189.5,184.2Z","points":{"tokyo":[265.2,150.4],"osaka":[221.9,162.5],"kobe":[218.8,163],"hiroshima":[190.4,166.8],"nagasaki":[163.8,187.1],"kumamoto":[172.4,186.5],"okinawa":[141.1,264.8],"beijing":[24.5,95.2],"korea":[136.6,124.4],"epicenter":[293,116.6],"sendai":[277.4,117],"fukushima":[279.1,128.1]}},"eastAsia":{"width":480,"height":230,"land":"M301.2,0L295.8,6.7L284.8,19.8L279.6,26.5L268.8,33L263.6,33.1L258.5,27.7L247.6,35.9L246.3,39.5L246.3,39.5L245.2,37.6L245.1,32L249.3,31.7L250.5,18.4L248.3,8.7L255.3,4.6L265.2,6.6L268.4,0L301.2,0ZM246.3,39.5L246.3,39.5L246.3,39.5ZM245.2,37.6L246.3,39.5L243.2,38.9L239.7,42.6L237.3,46.3L237.6,54.1L233.4,56.4L231.9,58.3L228.9,61.5L223.5,63.2L219.9,66.1L219.7,70.6L218.7,71.8L222,73.5L226.6,78.1L225.4,80.6L222,81.3L216.2,81.8L213,86.4L209.4,86.1L208.9,87L205,85L204,87L201.6,87.8L201.3,85.9L199.2,84.9L197,83.3L199.2,78.7L201.2,77.5L200.4,75.6L202.5,70L202,68.2L197.2,67.1L193.4,64.3L200,57.4L209,51.6L214.6,43.9L218.4,47.3L225.4,47.8L224.2,42L236.7,37.3L240,31.1ZM208.9,87L209.4,86.1L213,86.4L216.2,81.8L222,81.3L225.4,80.6L226.6,78.1L233.6,90.2L235.6,96.9L235.7,108.5L232.6,114L225.2,115.8L218.7,119.9L211.4,120.8L210.5,115.4L212,107.9L208.4,97.5L214.5,95.8ZM125.7,0L113.7,4.4L105.6,10.5L97.2,8.2L92.6,7.1L88.3,14.5L90.9,18.9L92.3,22.6L86.6,26.4L80.7,32.3L71.2,36.2L59,36.6L45.9,40.5L36.4,46.3L32.8,42.9L23,43L11,36.3L3,34.6L0,35.1L0,0ZM0,35.1L3,34.6L11,36.3L23,43L32.8,42.9L36.4,46.3L45.9,40.5L59,36.6L71.2,36.2L80.7,32.3L86.6,26.4L92.3,22.6L90.9,18.9L88.3,14.5L92.6,7.1L97.2,8.2L105.6,10.5L113.7,4.4L125.7,0L268.4,0L268.4,0L265.2,6.6L255.3,4.6L248.3,8.7L250.5,18.4L249.3,31.7L245.1,32L245.2,37.6L240,31.1L236.7,37.3L224.2,42L225.4,47.8L218.4,47.3L214.6,43.9L209,51.6L200,57.4L193.4,64.3L182,67.3L176,72.2L167.3,75.1L171.6,70.2L169.9,66.1L176.3,59L172,53.4L164.9,57.2L155.8,64.6L150.7,71.4L142.8,71.9L138.6,76.8L142.9,83.8L149.6,85.5L149.8,90.1L156.3,93.1L165.4,85.8L172.6,89.8L177.9,90L179.2,95.4L167.7,98.2L163.9,103.7L156,108.7L151.8,115.7L160.6,121.1L163.7,130.7L168.7,139.6L174.2,147L174.1,154L169,156.6L170.9,161.7L175.7,164.6L174.5,172.2L172.4,179.5L167.8,180.3L161.9,190.3L155.3,202.2L147.8,212.9L136.6,221.1L125.3,228.6L116.1,229.6L115.6,230L50.4,230L50.4,230L50.8,228.5L43.3,226.9L39.4,223.5L32.5,228.2L24.6,229.3L18.1,229.2L16.5,230L0,230ZM161.5,230L160.5,228.3L159.6,221.7L164.3,213L170.9,206.2L174.6,208.9L173.1,214.3L173.1,214.3L168.3,228.5L167.5,230L161.5,230ZM336.6,72.1L329.1,82.6L329.2,93.2L326.2,101.3L327.6,106.4L323.4,113.4L313,118.1L298.7,118.7L287.1,129.9L281.6,126.1L281.3,118.8L267.2,120.9L257.5,125.6L248,125.8L256.3,132.9L250.8,149.3L245.6,153.3L241.6,149.6L243.7,141L238.5,138.1L235.2,131.5L242.9,128.5L247.1,122.3L255.3,117.2L261.3,110.5L277.5,107.5L286.2,109.5L294.7,91.6L300.1,96.4L312,86.2L316.7,82.2L321.7,69.4L320.4,57.5L323.8,50.7L332.4,48.7L336.9,63.6ZM358.8,20.1L364.6,15.3L366.4,28L354.3,31L347.2,42L334.4,34.5L330,46.5L321,46.6L319.8,35.8L323.9,27.2L332.5,26.6L334.9,10.9L337.3,1.9L346.9,13.9L353.1,17.7ZM259.3,129.9L263.8,124L268.4,125.2L271.8,121.1L277.7,123.2L278.7,126.5L274.2,132.4L270.8,129.3L266.7,131.6L264.5,137.2L259.2,134.5Z","home":"M336.6,72.1L329.1,82.6L329.2,93.2L326.2,101.3L327.6,106.4L323.4,113.4L313,118.1L298.7,118.7L287.1,129.9L281.6,126.1L281.3,118.8L267.2,120.9L257.5,125.6L248,125.8L256.3,132.9L250.8,149.3L245.6,153.3L241.6,149.6L243.7,141L238.5,138.1L235.2,131.5L242.9,128.5L247.1,122.3L255.3,117.2L261.3,110.5L277.5,107.5L286.2,109.5L294.7,91.6L300.1,96.4L312,86.2L316.7,82.2L321.7,69.4L320.4,57.5L323.8,50.7L332.4,48.7L336.9,63.6ZM358.8,20.1L364.6,15.3L366.4,28L354.3,31L347.2,42L334.4,34.5L330,46.5L321,46.6L319.8,35.8L323.9,27.2L332.5,26.6L334.9,10.9L337.3,1.9L346.9,13.9L353.1,17.7ZM259.3,129.9L263.8,124L268.4,125.2L271.8,121.1L277.7,123.2L278.7,126.5L274.2,132.4L270.8,129.3L266.7,131.6L264.5,137.2L259.2,134.5Z","points":{"tokyo":[318.8,107.9],"osaka":[284.7,117.4],"kobe":[282.2,117.8],"hiroshima":[260,120.8],"nagasaki":[239,136.8],"kumamoto":[245.8,136.3],"okinawa":[221.1,197.9],"beijing":[129.5,64.5],"korea":[217.6,87.5],"epicenter":[340.6,81.3],"sendai":[328.4,81.6],"fukushima":[329.7,90.4]}},"central":{"width":480,"height":230,"land":"M346.2,0L342.6,5L343,46L331.3,77.4L336.7,96.9L320.3,124.1L280.1,142.1L224.8,144.5L180,187.8L158.9,173.3L157.5,144.9L102.9,153.3L65.6,171.2L28.8,171.9L60.7,199.7L50.6,230L10.6,230L10.6,230L0,224.2L0,186L0,186L9,182.5L25.4,158.7L57.1,139L80.1,112.8L142.7,101.2L176.3,109.1L209.3,39.6L230.2,58.4L276.4,18.9L294.3,3.4L295.7,0L346.2,0ZM72.4,187.8L89.8,165.3L107.7,169.7L120.6,153.7L143.7,161.9L147.7,174.9L130,197.7L117.1,185.7L100.9,194.4L92.7,216.4L72.2,205.7Z","home":"M346.2,0L342.6,5L343,46L331.3,77.4L336.7,96.9L320.3,124.1L280.1,142.1L224.8,144.5L180,187.8L158.9,173.3L157.5,144.9L102.9,153.3L65.6,171.2L28.8,171.9L60.7,199.7L50.6,230L10.6,230L10.6,230L0,224.2L0,186L0,186L9,182.5L25.4,158.7L57.1,139L80.1,112.8L142.7,101.2L176.3,109.1L209.3,39.6L230.2,58.4L276.4,18.9L294.3,3.4L295.7,0L346.2,0ZM72.4,187.8L89.8,165.3L107.7,169.7L120.6,153.7L143.7,161.9L147.7,174.9L130,197.7L117.1,185.7L100.9,194.4L92.7,216.4L72.2,205.7Z","points":{"tokyo":[302.6,102.8],"osaka":[170.8,139.6],"kobe":[161.2,141.3],"hiroshima":[75,152.9],"nagasaki":[-6,214.7],"kumamoto":[20.1,212.7],"okinawa":[-75.1,451.1],"beijing":[-429.8,-65],"korea":[-88.7,23.9],"epicenter":[387,0.1],"sendai":[339.8,1.3],"fukushima":[344.8,35]}},"tohoku":{"width":480,"height":230,"land":"M0,226.9L22.1,222.8L52.6,230L0,230ZM54.2,230L85.3,164.3L105.2,182.2L149.1,144.6L166.1,129.9L184.8,83L179.8,39.1L192.4,14.1L224.1,6.9L240.5,61.5L239.5,92.9L239.5,92.9L211.9,131.5L212.4,170.4L201.2,200.2L206.4,218.8L199.6,230L54.2,230Z","home":"M0,226.9L22.1,222.8L52.6,230L0,230ZM54.2,230L85.3,164.3L105.2,182.2L149.1,144.6L166.1,129.9L184.8,83L179.8,39.1L192.4,14.1L224.1,6.9L240.5,61.5L239.5,92.9L239.5,92.9L211.9,131.5L212.4,170.4L201.2,200.2L206.4,218.8L199.6,230L54.2,230Z","points":{"tokyo":[174,224.4],"osaka":[48.8,259.4],"kobe":[39.7,260.9],"hiroshima":[-42.2,272],"nagasaki":[-119.3,330.6],"kumamoto":[-94.4,328.8],"okinawa":[-184.9,555.3],"beijing":[-521.8,64.9],"korea":[-197.8,149.5],"epicenter":[254.1,126.8],"sendai":[209.3,127.9],"fukushima":[214.1,160]}}}</script>
+  <script>
+function drawEarlyFilm(g, chapter, shot) {
+  const { ctx, t, p, entry, colors, drawMap } = g;
+  const { ink, pale, muted, accent, secondary, line: quiet } = colors;
+  const position = Math.max(0, Math.min(1, p));
+  const reveal = Math.max(0, Math.min(1, entry));
+  const serif = '"Songti SC","Noto Serif CJK SC","STSong",serif';
+  const sans = '"PingFang SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif';
+  const mono = '"SF Mono","Courier New",monospace';
+
+  function text(value, x, y, size, options = {}) {
+    const { color = pale, weight = 400, align = 'left', family = sans, alpha = 1 } = options;
+    ctx.save();
+    ctx.globalAlpha *= alpha;
+    ctx.fillStyle = color;
+    ctx.font = `${weight} ${size}px ${family}`;
+    ctx.textAlign = align;
+    ctx.textBaseline = 'middle';
+    ctx.fillText(String(value), x, y);
+    ctx.restore();
+  }
+  function trace(points, color, width = 2, alpha = 1, dash = []) {
+    ctx.save();
+    ctx.globalAlpha *= alpha;
+    ctx.strokeStyle = color;
+    ctx.lineWidth = width;
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+    ctx.setLineDash(dash);
+    ctx.beginPath();
+    ctx.moveTo(...points[0]);
+    for (const point of points.slice(1)) ctx.lineTo(...point);
+    ctx.stroke();
+    ctx.restore();
+  }
+  function poly(points, color, alpha = 1) {
+    ctx.save();
+    ctx.globalAlpha *= alpha;
+    ctx.fillStyle = color;
+    ctx.beginPath();
+    ctx.moveTo(...points[0]);
+    for (const point of points.slice(1)) ctx.lineTo(...point);
+    ctx.closePath();
+    ctx.fill();
+    ctx.restore();
+  }
+  function block(x, y, w, h, color, alpha = 1) {
+    ctx.save();
+    ctx.globalAlpha *= alpha;
+    ctx.fillStyle = color;
+    ctx.fillRect(x, y, w, h);
+    ctx.restore();
+  }
+  function outline(x, y, w, h, color = quiet, alpha = 1, width = 1.25) {
+    ctx.save();
+    ctx.globalAlpha *= alpha;
+    ctx.strokeStyle = color;
+    ctx.lineWidth = width;
+    ctx.strokeRect(x, y, w, h);
+    ctx.restore();
+  }
+  function disc(x, y, radius, color, alpha = 1, solid = true, width = 1) {
+    ctx.save();
+    ctx.globalAlpha *= alpha;
+    ctx.beginPath();
+    ctx.arc(x, y, radius, 0, Math.PI * 2);
+    if (solid) {
+      ctx.fillStyle = color;
+      ctx.fill();
+    } else {
+      ctx.strokeStyle = color;
+      ctx.lineWidth = width;
+      ctx.stroke();
+    }
+    ctx.restore();
+  }
+  function cap(value, x, y, color = muted) {
+    text(value, x, y, 22, { color, weight: 600 });
+  }
+  function small(value, x, y, color = muted) {
+    text(value, x, y, 19, { color });
+  }
+  function tip(x, y, right = true, color = accent) {
+    const sign = right ? 1 : -1;
+    trace([[x - sign * 13, y - 9], [x, y], [x - sign * 13, y + 9]], color, 2.7);
+  }
+  function rule(x, y, end, color = quiet) {
+    trace([[x, y], [end, y]], color);
+  }
+  function part(delay) {
+    return Math.max(0, Math.min(1, reveal * 1.65 - delay));
+  }
+  function cornerFrame(x, y, w, h) {
+    const a = 24;
+    for (const [px, py, dx, dy] of [[x,y,1,1],[x+w,y,-1,1],[x,y+h,1,-1],[x+w,y+h,-1,-1]]) {
+      trace([[px, py + dy * a], [px, py], [px + dx * a, py]], quiet);
+    }
+  }
+  function cart(x, y, color = accent, scale = 1) {
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.scale(scale, scale);
+    block(-38, -28, 65, 31, color, .25);
+    outline(-38, -28, 65, 31, color, .8, 1.8);
+    trace([[-29, -18], [-12, -18]], color, 1.5);
+    trace([[-29, -11], [-20, -11]], color, 1.5);
+    trace([[-46, 7], [35, 7]], muted, 2.3);
+    disc(-23, 12, 5, color, 1, false, 2);
+    disc(22, 12, 5, color, 1, false, 2);
+    ctx.restore();
+  }
+  function car(x, y, scale, color = accent, alpha = 1) {
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.scale(scale, scale);
+    ctx.globalAlpha *= alpha;
+    poly([[-49,8],[-42,-8],[-25,-14],[-11,-29],[20,-29],[36,-14],[49,-7],[53,8]], color);
+    poly([[-22,-14],[-9,-25],[5,-25],[5,-14]], ink, .96);
+    poly([[10,-25],[19,-25],[31,-14],[10,-14]], ink, .96);
+    block(-50, 7, 104, 5, muted, .65);
+    for (const tx of [-28,34]) {
+      disc(tx, 11, 9, ink);
+      disc(tx, 11, 4, pale, .7, false, 2);
+    }
+    ctx.restore();
+  }
+  function warehouse(x, y, width, height, color = quiet) {
+    const step = width / 4;
+    const top = [[x,y + 30]];
+    for (let i = 0; i < 4; i++) top.push([x + step * (i + 1), y], [x + step * (i + 1), y + 30]);
+    const shape = [...top, [x + width,y + height], [x,y + height]];
+    poly(shape, color, .19);
+    trace([...shape, shape[0]], color, 2.2, .86);
+    for (let i = 0; i < 4; i++) {
+      const opening = x + step * i + step * .2;
+      outline(opening, y + 53, step * .6, height - 72, color, .55);
+      for (let h = y + 64; h < y + height - 21; h += 12) rule(opening, h, opening + step * .6, color);
+    }
+  }
+  function dossier(x, y, w, h, direction = 0) {
+    ctx.save();
+    ctx.translate(x + w / 2, y + h / 2 - 12 * (1 - reveal));
+    ctx.rotate(direction * (.1 - reveal * .045));
+    ctx.translate(-w / 2, -h / 2);
+    block(10, 10, w, h, accent, .22);
+    block(0, 0, w, h, pale, .96);
+    for (const row of [35, 53, 71, 89]) {
+      trace([[24, h - row], [w - 24, h - row]], ink, 1, .24);
+    }
+    return () => ctx.restore();
+  }
+
+  if (chapter === 0 && shot === 0) {
+    cornerFrame(62, 55, 876, 452);
+    drawMap('japan', {
+      x: 310, y: 79, width: 612, height: 390,
+      places: [['广岛','hiroshima'], ['长崎','nagasaki'], ['东京','tokyo']],
+      links: [], arrival: g.reducedMotion ? 1 : Math.min(1, t / 2.3),
+    });
+    const page = g.reducedMotion ? 1 : Math.min(1, t / .82);
+    ctx.save();
+    ctx.translate(-23 * (1 - page) ** 3, 0);
+    block(79, 85, 315, 361, ink, .86);
+    text('9月2日', 91, 191, 65, { family: serif, weight: 700 });
+    rule(92, 259, 92 + 202 * page, accent);
+    const events = [['八月','战争走向终结'], ['九月','签署投降书']];
+    events.forEach(([month, detail], i) => {
+      const arrival = g.reducedMotion ? 1 : Math.min(1, Math.max(0, (t - .2 - .6 * i) / .62));
+      const y = 305 + 70 * i + 12 * (1 - arrival) ** 2;
+      text(month, 93, y, 23, {color: accent, alpha: arrival});
+      text(detail, 168, y, 23, {alpha: arrival});
+    });
+    ctx.restore();
+    return;
+  }
+  if (chapter === 0 && shot === 1) {
+    const close = dossier(106, 94, 366, 361, -1);
+    text('日本国宪法', 38, 66, 37, { family: serif, color: ink, weight: 700 });
+    text('1947 / 05 / 03', 39, 116, 25, { family: mono, color: ink });
+    rule(40, 141, 326, ink);
+    cap('施行', 40, 175, ink);
+    const stamp = g.reducedMotion ? 1 : Math.min(1, Math.max(0, (t - .99) / .2));
+    ctx.save();
+    ctx.translate(267, 259);
+    ctx.scale(1.5 - stamp * .5, 1.5 - stamp * .5);
+    ctx.translate(-267, -259);
+    disc(267, 259, 44, accent, .86 * stamp, false, 4);
+    text('施', 267, 258, 37, { align: 'center', color: accent, family: serif, weight: 700, alpha: stamp });
+    ctx.restore();
+    close();
+    for (const [index, [label, sub]] of [['国民主权','天皇成为国家象征'],['第九条','放弃战争'],['社会改革','妇女参政与农地改革']].entries()) {
+      const y = 162 + index * 108;
+      const x = 555 + 25 * (1 - part(index * .16));
+      trace([[x, y - 29], [x + 326, y - 29]], quiet, 1.4);
+      cap(label, x, y, index === 1 ? accent : pale);
+      small(sub, x, y + 35);
+    }
+    return;
+  }
+  if (chapter === 0 && shot === 2) {
+    cap('采购订单', 84, 85, accent);
+    cap('日本制造', 720, 85, pale);
+    rule(84, 117, 916);
+    warehouse(668, 186, 244, 171, secondary);
+    for (let i = 0; i < 4; i++) {
+      const start = 92 + i * 104;
+      const movement = (start + t * 31) % 460;
+      const x = 104 + movement;
+      const alpha = Math.min(1, (x - 99) / 58, (578 - x) / 55) * .86;
+      cart(x, 292, i % 2 ? secondary : accent, 1.05);
+      if (alpha > .5) {
+        const label = ['卡车','钢材','毛毯','物资'][i];
+        small(label, x - 23, 226);
+      }
+    }
+    trace([[82,323], [633,323]], quiet, 2, .86, [7,9]);
+    tip(635, 323, true);
+    text('1952', 82, 426, 47, { family: mono, weight: 700 });
+    small('实际国民生产总值恢复至 1935 年水平', 256, 431);
+    return;
+  }
+
+  if (chapter === 1 && shot === 0) {
+    const a = dossier(102, 120, 338, 295, -1);
+    cap('1952 / 04 / 28', 29, 46, ink);
+    text('旧金山和约', 30, 100, 31, { color: ink, family: serif, weight: 700 });
+    text('主权恢复', 30, 151, 24, { color: ink });
+    a();
+    const b = dossier(553, 120, 338, 295, 1);
+    cap('1952 / 04 / 28', 29, 46, ink);
+    text('日美安保条约', 30, 100, 31, { color: ink, family: serif, weight: 700 });
+    text('美军继续驻扎', 30, 151, 24, { color: ink });
+    b();
+    trace([[465,277],[536,277]], accent, 2, .8, [4,5]);
+    small('同时生效', 460, 329, accent);
+    return;
+  }
+  if (chapter === 1 && shot === 1) {
+    const lanes = [
+      { from: ['自由党','日本民主党'], to: '自由民主党', sub: '长期执政', y: 179, color: accent },
+      { from: ['社会党左派','社会党右派'], to: '日本社会党', sub: '主要在野党', y: 373, color: secondary },
+    ];
+    for (const {from,to,sub,y,color} of lanes) {
+      for (let i = 0; i < 2; i++) {
+        const height = y + (i ? 41 : -41);
+        const end = 325 + 270 * part(i * .12);
+        text(from[i], 102, height, 28);
+        trace([[322,height],[438,height],[495,y],[end,y]], color, 2.6, .9);
+      }
+      disc(596, y, 7, color);
+      text(to, 642, y - 13, 39, { family: serif, weight: 700 });
+      small(sub, 645, y + 28, color);
+    }
+    rule(96, 276, 874, quiet);
+    return;
+  }
+  if (chapter === 1 && shot === 2) {
+    const heights = [45,65,54,80,55,63,85,51,71,58,62,90,55,52,82,61,66,45,80,57];
+    poly([[75,400],[214,340],[429,346],[512,389],[613,364],[925,412],[925,458],[75,458]], quiet, .18);
+    for (let i = 0; i < heights.length; i++) {
+      const x = 94 + i * 41;
+      const sway = Math.sin(t * 1.1 + i * .86) * (3 + (i % 3) * .9);
+      const y = 429 - heights[i];
+      if (i % 3 !== 0) {
+        trace([[x - 6,437],[x - 6 + sway,y - 28]], muted, 3.2, .72);
+        poly([[x - 6 + sway,y - 28],[x + 18 + sway,y - 24],[x + 17 + sway,y - 3],[x - 6 + sway,y - 7]], i % 2 ? pale : accent, .66);
+      }
+      disc(x + 4, 422 + i % 3 * 4, 7, muted, .64);
+      poly([[x - 5,430],[x + 12,430],[x + 17,458],[x - 13,458]], quiet, .9);
+    }
+    text('安保', 93, 209, 112, { color: pale, family: serif, weight: 700 });
+    trace([[345,155],[345,276]], accent, 3);
+    text('国会内修约', 393, 176, 43, { weight: 500 });
+    text('国会外抗议', 391, 247, 43, { color: accent, weight: 500 });
+    small('新条约于 1960 年 6 月生效', 93, 476);
+    return;
+  }
+
+  if (chapter === 2 && shot === 0) {
+    const speed = Math.min(1, (t + 0.8 * reveal) / 8);
+    const x = 120 + 690 * speed;
+    for (let layer = 0; layer < 3; layer++) {
+      const y = 297 + layer * 13;
+      const wave = Math.sin(t * .7 + layer * 1.2);
+      poly([[75,y],[169,y - 74],[224,y - 45],[336,y - 144],[400,y - 63],[512,y - 91],[575,y - 40],[650,y - 87],[796,y - 53],[924,y + 16],[924,365],[75,365]], layer ? accent : quiet, layer ? .045 + layer * .05 : .16);
+      trace([[82,311 + layer * 8 + wave],[911,311 + layer * 8 + wave]], quiet, 1, .55);
+    }
+    trace([[78,368],[921,368]], muted, 2.3);
+    for (let ix = 88; ix <= 924; ix += 22) trace([[ix,369],[ix - 11,385]], quiet, 1.3);
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(77, 188, 846, 181);
+    ctx.clip();
+    for (let carIndex = 1; carIndex <= 3; carIndex++) {
+      const back = x - carIndex * 118;
+      block(back - 8, 311, 111, 41, pale, .92);
+      block(back - 8, 339, 111, 7, accent);
+      for (let wi = 0; wi < 4; wi++) block(back + 4 + 22 * wi, 320, 14, 10, ink, .86);
+    }
+    poly([[x - 7,310],[x + 53,310],[x + 71,316],[x + 83,328],[x + 103,333],[x + 106,349],[x - 7,353]], pale);
+    poly([[x + 46,313],[x + 58,314],[x + 72,326],[x + 54,326]], ink);
+    poly([[x - 7,338],[x + 87,338],[x + 104,344],[x + 104,346],[x - 7,345]], accent);
+    ctx.restore();
+    const routeStart = 89;
+    const routeLength = 817;
+    rule(routeStart, 430, 906, quiet);
+    rule(routeStart, 430, routeStart + routeLength * speed, accent);
+    disc(routeStart + routeLength * speed, 430, 5.1, accent);
+    disc(routeStart, 430, 4.4, pale);
+    disc(906, 430, 4.4, pale);
+    text('东京', 89, 467, 24);
+    text('新大阪', 906, 467, 24, { align: 'right' });
+    cap('东海道新干线', 91, 91, pale);
+    text('约 4 小时', 909, 90, 31, { color: accent, align: 'right', weight: 600 });
+    return;
+  }
+  if (chapter === 2 && shot === 1) {
+    trace([[500,86],[500,456]], quiet, 1.5, .8);
+    cap('市场经济体排名', 90, 110);
+    text('2', 105, 275, 210, { family: serif, color: accent, weight: 700 });
+    text('仅次于美国', 105, 421, 27);
+    for (let i = 0; i < 5; i++) {
+      const x = 563 + i * 64;
+      const h = 100 + [12, 83, 48, 22, 65][i];
+      block(x, 424 - h, 39, h, secondary, .18);
+      outline(x, 424 - h, 39, h, secondary, .42);
+      for (let j = 0; j < 4; j++) {
+        const drift = (j * 14 + t * 12) % 54;
+        disc(x + 20 + drift * 1.19, 424 - h - drift, 6 + drift * .31, secondary, .2 - drift * .002, false, 2);
+      }
+    }
+    rule(556, 427, 891);
+    cap('工业公害', 553, 111, pale);
+    small('水俣病、四日市哮喘', 554, 466);
+    return;
+  }
+  if (chapter === 2 && shot === 2) {
+    drawMap('eastAsia', {
+      x: 261, y: 59, width: 685, height: 448,
+      places: [['北京','beijing'],['东京','tokyo'],['冲绳','okinawa']],
+      links: [['tokyo','beijing']], arrival: part(.08),
+    });
+    block(62, 120, 291, 278, ink, .87);
+    rule(83, 132, 308, accent);
+    text('5 月', 86, 182, 46, { family: serif });
+    small('冲绳施政权移交', 86, 223, pale);
+    rule(83, 279, 308);
+    text('9 月', 85, 330, 46, { family: serif });
+    small('中日邦交正常化', 86, 371, pale);
+    return;
+  }
+
+  if (chapter === 3 && shot === 0) {
+    const fill = Math.min(1, .30 + reveal * .66);
+    cap('国际油价跃升', 112, 104, pale);
+    const x = 121;
+    const y = 184;
+    block(x, y, 202, 237, accent, .10);
+    block(x + 8, y + 224 - 213 * fill, 186, 213 * fill, accent, .63);
+    outline(x, y, 202, 237, muted, .67, 2.9);
+    for (const yy of [199, 256, 344, 404]) trace([[116,yy],[329,yy]], pale, 2, .58);
+    text('石油', 222, 312, 43, { color: pale, align: 'center', family: serif, weight: 700 });
+    const rows = [['进口依赖','原料供应收紧'],['物价上升','国内消费承压'],['节能改造','降低单位能耗']];
+    for (const [i, [name, detail]] of rows.entries()) {
+      const base = 146 + i * 111;
+      const xi = 417 + (1 - part(i * .18)) * 29;
+      rule(xi, base - 29, 880);
+      cap(name, xi, base + 9, i === 2 ? accent : pale);
+      small(detail, xi + 162, base + 9);
+    }
+    small('1974 财年经济转为负增长', 112, 465);
+    return;
+  }
+  if (chapter === 3 && shot === 1) {
+    const items = [['日本',1100,accent],['美国',800,secondary]];
+    cap('机动车产量', 84, 82, pale);
+    small('1980 年 · 按生产地 · 约数', 84, 119);
+    trace([[217,158],[217,415]], quiet, 1.5);
+    for (const [i,[label,value,color]] of items.entries()) {
+      const y = 233 + i * 129;
+      const max = 504;
+      const length = max * value / 1100 * part(i * .18);
+      cap(label, 85, y, pale);
+      block(217, y - 21, 535, 42, quiet, .18);
+      block(217, y - 21, length, 42, color, .85);
+      car(240 + length, y - 7, .58, color);
+      text(value.toLocaleString('zh-CN'), 894, y - 4, 43, { align: 'right', color, family: mono, weight: 700 });
+    }
+    small('万辆', 855, 443);
+    return;
+  }
+  if (chapter === 3 && shot === 2) {
+    cap('日本整车出口', 91, 91, pale);
+    cap('美国本地生产', 669, 91, pale);
+    small('1981 年起限制对美乘用车出口', 91, 132);
+    small('本田俄亥俄州工厂于 1982 年投产', 591, 132);
+    warehouse(621, 211, 282, 151, secondary);
+    trace([[87,361],[923,361]], quiet, 2.1);
+    trace([[91,316],[511,316]], accent, 1.7, .8, [5,8]);
+    const vx = 119 + ((t * 49) % 352);
+    car(vx, 304, .66, accent, Math.min(1, (vx - 104) / 32, (520 - vx) / 31));
+    outline(536, 197, 21, 165, accent, .5);
+    trace([[529,208],[563,208]], pale, 4, .78);
+    text('168 万辆', 88, 431, 46, { color: accent, weight: 700 });
+    small('初始年出口上限', 316, 439);
+    car(807, 407, .72, secondary);
+    return;
+  }
+
+  if (chapter === 4 && shot === 0) {
+    const a = [175,175], b = [737,390];
+    const cursor = [a[0] + (b[0] - a[0]) * reveal, a[1] + (b[1] - a[1]) * reveal];
+    cap('1 美元可兑换的日元', 89, 82, pale);
+    small('两个汇率端点对照', 90, 111);
+    for (let i = 0; i < 4; i++) rule(93, 184 + 73 * i, 902);
+    trace([a, cursor], accent, 5.5, .9);
+    disc(...a, 8, pale);
+    disc(...cursor, 7, accent);
+    disc(...b, 9, accent, reveal * .6, false, 2);
+    text('约 240', 191, 145, 50, { family: mono, weight: 700 });
+    small('协议前', 191, 211);
+    text('约 127', 887, 338, 50, { family: mono, align: 'right', color: accent, weight: 700 });
+    text('三年后', 884, 430, 22, { align: 'right' });
+    small('数值下降，代表日元升值', 92, 472);
+    return;
+  }
+  if (chapter === 4 && shot === 1) {
+    const cx = 300, cy = 283, radius = 168;
+    ctx.save();
+    ctx.beginPath();
+    ctx.arc(cx,cy,radius,0,Math.PI*2);
+    ctx.clip();
+    disc(cx,cy,radius,accent,.21);
+    const wafer = ctx.createLinearGradient(142,119,448,446);
+    wafer.addColorStop(0,'transparent');
+    wafer.addColorStop(.36,accent);
+    wafer.addColorStop(.54,secondary);
+    wafer.addColorStop(1,'transparent');
+    block(133,115,333,343,wafer,.31);
+    for (let y = 111; y < 460; y += 23) {
+      for (let x = 131; x < 473; x += 28) {
+        outline(x,y,24,19,pale,.24);
+        if (((x + y) % 5) < 2) block(x + 4,y + 3,14,12,pale,.15);
+        trace([[x + 2, y + 11],[x + 9, y + 11],[x + 13, y + 6],[x + 22, y + 6]], pale, .7, .35);
+      }
+    }
+    const scan = 133 + ((t * 42) % 338);
+    block(scan - 15,111,30,343,pale,.11);
+    rule(scan, 111, scan + 1, pale);
+    trace([[scan,115],[scan,452]], pale, 2, .65);
+    ctx.restore();
+    disc(cx,cy,radius,secondary,.81,false,3);
+    disc(cx,cy,radius - 10,pale,.35,false,1.4);
+    text('超过一半', 526, 159, 52, { family: serif, weight: 700, color: accent });
+    small('日企全球半导体份额 · 1988 年', 527, 215, pale);
+    rule(523, 269, 906);
+    cap('同时，信贷升温', 527, 317, pale);
+    small('地价上涨抬高抵押估值', 528, 371);
+    small('银行放贷进一步推升地价', 528, 420);
+    return;
+  }
+  if (chapter === 4 && shot === 2) {
+    const silhouette = [[87,412],[177,396],[242,375],[310,382],[375,338],[429,350],[509,300],[558,321],[625,262],[687,240],[722,208],[768,285],[817,333],[908,394]];
+    const visible = Math.max(2, Math.floor(silhouette.length * (.75 + .25 * reveal)));
+    const top = silhouette.slice(0, visible);
+    poly([...top,[top.at(-1)[0],444],[87,444]], accent, .18);
+    trace(top, accent, 3.2);
+    rule(87, 444, 919);
+    cap('日经 225 指数', 90, 98, pale);
+    text('38,915.87 点', 85, 175, 56, { family: mono, weight: 700 });
+    small('1989 年最后一个交易日收盘', 94, 233);
+    small('走势图形为示意', 753, 478);
+    disc(722, 208, 8, pale);
+    return;
+  }
+
+  if (chapter === 5 && shot === 0) {
+    cap('抵押物贬值', 106, 100, pale);
+    small('资产与债务的变化示意', 106, 133);
+    const oldWidth = 530;
+    const newWidth = oldWidth * (1 - .43 * reveal);
+    const start = 282;
+    cap('资产价值', 101, 241, pale);
+    outline(start, 214, oldWidth, 54, muted, .42);
+    block(start,214,newWidth,54,secondary,.78);
+    block(start + newWidth,214,oldWidth - newWidth,54,quiet,.25);
+    cap('债务', 101, 355, pale);
+    outline(start, 329, oldWidth, 54, muted, .42);
+    block(start,329,oldWidth,54,accent,.73);
+    trace([[start + newWidth,282],[start + newWidth,310],[start + oldWidth,310],[start + oldWidth,282]], pale, 1.7, .65);
+    small('未随资产缩水', 655, 430, accent);
+    return;
+  }
+  if (chapter === 5 && shot === 1) {
+    drawMap('central', {
+      x: 110, y: 62, width: 782, height: 338,
+      places: [['神户','kobe'],['东京','tokyo']], links: [], arrival: part(.08),
+    });
+    const columns = [['1 月','阪神淡路大地震'],['3 月','东京地铁袭击'],['8 月','村山谈话']];
+    for (const [i,[month, event]] of columns.entries()) {
+      const x = 105 + i * 273;
+      rule(x, 406, x + 229, i === 0 ? accent : quiet);
+      cap(month, x, 444, accent);
+      small(event, x, 484, pale);
+    }
+    return;
+  }
+  if (chapter === 5 && shot === 2) {
+    cap('银行体系修复', 94, 95, pale);
+    const x = 102;
+    const y = 176;
+    poly([[x,y + 47],[x + 181,y],[x + 363,y + 47]], secondary, .23);
+    trace([[x,y + 47],[x + 181,y],[x + 363,y + 47]], muted, 2.1);
+    rule(x + 17, y + 61, x + 346, muted);
+    for (let i = 0; i < 5; i++) {
+      const px = x + 31 + i * 72;
+      const rise = 121 * part(i * .16);
+      block(px, y + 194 - rise, 26, rise, i % 2 ? secondary : accent, .65);
+    }
+    rule(x + 12, y + 202, x + 351, muted);
+    rule(x + 1, y + 218, x + 363, muted);
+    cap('1998—1999', 105, 439, accent);
+    small('主要银行获得公共资金注资', 105, 474, pale);
+    trace([[505,118],[505,472]], quiet, 1.6);
+    cap('政策利率下调', 551, 159, pale);
+    trace([[749,209],[749,356]], secondary, 2.3, .7, [5,7]);
+    disc(749,211 + part(.2) * 145,7,accent);
+    text('接近 0', 550, 390, 66, { family: serif, color: accent, weight: 700 });
+    small('1999 年 · 隔夜拆借利率', 555, 451);
+  }
+}
+
+const japanFilmOppositionSeats = [30, 32, 35, 39, 43, 47, 53, 59, 66, 76]
+  .flatMap((count, row) => Array.from({ length: count }, (_, column) => {
+    const angle = Math.PI + Math.PI * column / (count - 1);
+    return { angle, radius: 111 + row * 14.5 };
+  }))
+  .sort((left, right) => left.angle - right.angle || left.radius - right.radius);
+
+function drawLateFilm(g, chapter, shot) {
+  const { ctx, t, entry, colors, drawMap } = g;
+  const { pale, muted, accent, secondary, line } = colors;
+  const clamp = value => Math.min(1, Math.max(0, value));
+  const reveal = (delay, length = 1) => {
+    const fraction = clamp((t - delay) / length);
+    return 1 - (1 - fraction) ** 3;
+  };
+  const font = '-apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif';
+  const mono = 'ui-monospace, "SF Mono", Menlo, monospace';
+
+  function label(text, x, y, { size = 26, color = pale, align = 'left', weight = 500, face = font, opacity = 1 } = {}) {
+    if (opacity <= 0) return;
+    ctx.save();
+    ctx.fillStyle = color;
+    ctx.globalAlpha *= opacity;
+    ctx.font = `${weight} ${size}px ${face}`;
+    ctx.textAlign = align;
+    ctx.textBaseline = 'middle';
+    ctx.fillText(text, x, y);
+    ctx.restore();
+  }
+
+  function rules(points, color = line, width = 1, opacity = 1, dash = []) {
+    ctx.save();
+    ctx.strokeStyle = color;
+    ctx.lineWidth = width;
+    ctx.globalAlpha *= opacity;
+    ctx.setLineDash(dash);
+    ctx.beginPath();
+    ctx.moveTo(...points[0]);
+    for (const point of points.slice(1)) ctx.lineTo(...point);
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  function box(x, y, width, height, color, opacity = 1, outline = false) {
+    ctx.save();
+    ctx.globalAlpha *= opacity;
+    if (outline) {
+      ctx.strokeStyle = color;
+      ctx.strokeRect(x, y, width, height);
+    } else {
+      ctx.fillStyle = color;
+      ctx.fillRect(x, y, width, height);
+    }
+    ctx.restore();
+  }
+
+  function disc(x, y, radius, color, opacity = 1, outline = false, width = 1) {
+    ctx.save();
+    ctx.globalAlpha *= opacity;
+    ctx.beginPath();
+    ctx.arc(x, y, Math.max(0, radius), 0, Math.PI * 2);
+    if (outline) {
+      ctx.strokeStyle = color;
+      ctx.lineWidth = width;
+      ctx.stroke();
+    } else {
+      ctx.fillStyle = color;
+      ctx.fill();
+    }
+    ctx.restore();
+  }
+
+  function oval(x, y, radiusX, radiusY, color, width = 1, opacity = 1) {
+    ctx.save();
+    ctx.strokeStyle = color;
+    ctx.lineWidth = width;
+    ctx.globalAlpha *= opacity;
+    ctx.beginPath();
+    ctx.ellipse(x, y, radiusX, radiusY, 0, 0, Math.PI * 2);
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  function wavePath(start, control, end, portion, color, width = 2, opacity = 1) {
+    const at = u => [
+      (1 - u) ** 2 * start[0] + 2 * (1 - u) * u * control[0] + u ** 2 * end[0],
+      (1 - u) ** 2 * start[1] + 2 * (1 - u) * u * control[1] + u ** 2 * end[1],
+    ];
+    rules(Array.from({ length: 33 }, (_, index) => at(index / 32 * portion)), color, width, opacity);
+    return at(portion);
+  }
+
+  function bank(x, y, s = 1) {
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.scale(s, s);
+    rules([[-130, -54], [0, -123], [130, -54], [-130, -54]], pale, 2);
+    for (const dx of [-98, -48, 2, 52, 102]) {
+      box(dx - 9, -39, 18, 107, muted, .27);
+      rules([[dx - 9, -39], [dx - 9, 68], [dx + 9, 68], [dx + 9, -39]], muted, 2);
+    }
+    rules([[-135, 75], [135, 75]], pale, 2);
+    rules([[-150, 87], [150, 87]], muted, 2);
+    ctx.restore();
+  }
+
+  function documentSheet(x, y, width, height, angle, heading, motion, emphasis = false) {
+    if (motion <= 0) return;
+    ctx.save();
+    ctx.globalAlpha *= motion;
+    ctx.translate(x, y + (1 - motion) * 45);
+    ctx.rotate(angle * motion);
+    box(-width / 2, -height / 2, width, height, colors.ink);
+    box(-width / 2, -height / 2, width, height, emphasis ? accent : muted, emphasis ? .14 : .07);
+    box(-width / 2, -height / 2, width, height, emphasis ? accent : muted, .72, true);
+    label(heading, 0, -height * .29, { size: 24, align: 'center', weight: 600 });
+    rules([[-width * .38, -height * .13], [width * .38, -height * .13]], emphasis ? accent : muted, 2, .78);
+    for (let row = 0; row < 5; row++) {
+      const yy = -height * .02 + row * height * .093;
+      rules([[-width * .38, yy], [width * (row === 4 ? .15 : .36), yy]], muted, 1.4, .52);
+    }
+    ctx.restore();
+  }
+
+  function reform() {
+    label('银行的资产负债表', 90, 110, { size: 36, weight: 600 });
+    bank(241, 288, .86);
+    for (let index = 0; index < 5; index++) {
+      const offset = 12 * index;
+      const show = reveal(.18 * index, .8);
+      box(464 + offset, 163 + offset / 2, 300, 168, muted, show * .24, true);
+    }
+    const first = reveal(.38, .95);
+    const second = reveal(1.06, 1.1);
+    label('确认不良贷款', 510, 214, { size: 31, opacity: first });
+    rules([[510, 251], [510 + 254 * first, 251]], accent, 4, .91);
+    label('处置坏账', 510, 297, { size: 31, opacity: second });
+    const pathAmount = reveal(1.55, 1.4);
+    const [x, y] = wavePath([515, 349], [708, 500], [869, 378], pathAmount, secondary, 2, .8);
+    disc(x, y, 5, secondary);
+    disc(869, 378, 13, secondary, pathAmount, true);
+    label('恢复放贷', 870, 418, { size: 24, align: 'center', opacity: pathAmount, color: muted });
+    label('小泉政府的金融改革', 90, 450, { size: 23, color: muted });
+  }
+
+  function postal() {
+    const revealBox = reveal(.04, .88);
+    ctx.save();
+    ctx.translate(255, 284 + 37 * (1 - revealBox));
+    ctx.globalAlpha *= revealBox;
+    box(-124, -143, 240, 279, accent, .25);
+    box(-124, -143, 240, 279, accent, .86, true);
+    box(-102, -110, 197, 17, accent);
+    box(-98, -69, 190, 15, pale, .17);
+    label('〒', -5, 7, { size: 122, align: 'center', weight: 700, color: accent });
+    label('日本邮政', -5, 94, { size: 24, align: 'center' });
+    ctx.restore();
+
+    label('邮政民营化', 456, 155, { size: 52, weight: 600 });
+    label('将庞大的邮政储蓄体系带进选战', 458, 212, { size: 23, color: muted });
+    const rows = ['法案遭参议院否决', '解散众议院，提前大选', '民营化法案通过'];
+    rules([[465, 284], [465, 420]], line, 2);
+    rows.forEach((text, index) => {
+      const rise = reveal(.44 + .32 * index, .8);
+      const y = 287 + 64 * index;
+      disc(465, y, 6 + 2 * rise, index === 2 ? accent : pale, rise);
+      label(text, 493 + 20 * (1 - rise), y, { size: 24, opacity: rise });
+    });
+  }
+
+  function election() {
+    const showing = Math.round(480 * reveal(.1, 2.35));
+    label('2009 众议院选举', 82, 92, { size: 33, weight: 600 });
+    label('480 席', 914, 94, { size: 25, color: muted, align: 'right' });
+    for (let i = 0; i < japanFilmOppositionSeats.length; i++) {
+      const { angle, radius } = japanFilmOppositionSeats[i];
+      const color = i < 308 ? accent : i < 427 ? secondary : muted;
+      disc(501 + Math.cos(angle) * radius * 1.44, 392 + Math.sin(angle) * radius, 4.75, i < showing ? color : line, i < showing ? .96 : .51);
+    }
+    const parties = [
+      [223, '民主党', Math.min(showing, 308), accent],
+      [502, '自民党', Math.max(0, Math.min(showing - 308, 119)), secondary],
+      [775, '其他', Math.max(0, showing - 427), muted],
+    ];
+    for (const [x, name, seats, color] of parties) {
+      label(name, x, 447, { size: 22, color, align: 'center' });
+      label(String(seats), x, 486, { size: 37, align: 'center', face: mono, weight: 600 });
+    }
+  }
+
+  function earthquake() {
+    drawMap('tohoku', { x: 298, y: 103, width: 640, height: 307, places: [
+      ['仙台', 'sendai', 'left', -33],
+      ['福岛第一核电站', 'fukushima', 'right', 31],
+      ['震中', 'epicenter', 'right', -30],
+    ], links: [], arrival: entry });
+
+    const centerX = 298 + 254.1 * (640 / 480);
+    const centerY = 103 + 126.8 * (307 / 230);
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(297, 103, 642, 309);
+    ctx.clip();
+    const ringMotion = clamp((t + .24) / 4.4);
+    for (let i = 0; i < 4; i++) {
+      const phase = clamp(ringMotion * 1.8 - .21 * i);
+      disc(centerX, centerY, 10 + phase * 123, accent, (.64 - .26 * phase) * reveal(.15 + .27 * i, .6), true, 2.4);
+    }
+    disc(centerX, centerY, 7, accent);
+    ctx.restore();
+
+    label('2011.03.11', 78, 159, { size: 26, color: muted, face: mono });
+    label('9.0', 69, 240, { size: 114, color: pale, face: mono, weight: 600 });
+    label('地震规模', 80, 317, { size: 24, color: accent });
+    label('波纹为示意', 915, 464, { size: 21, color: muted, align: 'right' });
+  }
+
+  function fukushima() {
+    label('福岛第一核电站', 69, 95, { size: 34, weight: 600 });
+    for (let i = 0; i < 3; i++) {
+      const x = 205 + 295 * i;
+      const fade = reveal(.23 * i, .85);
+      const loss = reveal(1.02 + .19 * i, 1.25);
+      box(x - 90, 180, 180, 166, accent, loss * .13);
+      box(x - 90, 180, 180, 166, muted, fade * .6, true);
+      rules([[x - 100, 180], [x, 141], [x + 100, 180]], pale, 2, fade * .75);
+      box(x - 35, 216, 70, 58, accent, loss * .33);
+      disc(x, 244, 17 + 9 * loss, accent, loss * .83, true, 2);
+      label(`${i + 1}号机组`, x, 312, { size: 24, align: 'center', opacity: fade });
+      label('堆芯熔毁', x, 419, { size: 23, align: 'center', opacity: loss, color: accent });
+    }
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(69, 338, 862, 58);
+    ctx.clip();
+    const waveShift = 180 * (1 - reveal(.3, 2.3));
+    for (let row = 0; row < 3; row++) {
+      const points = Array.from({ length: 105 }, (_, point) => {
+        const x = 69 + point * 8.5;
+        return [x, 354 + row * 11 + 5.8 * Math.sin((x + waveShift + row * 19) / 29)];
+      });
+      rules(points, secondary, 2, .29 + row * .11);
+    }
+    ctx.restore();
+    label('海啸后部分机组失去冷却', 500, 477, { size: 24, align: 'center', color: muted });
+  }
+
+  function energy() {
+    const chart = [[140, 151, '2010', '25.1%'], [490, 416, '2012', '1.5%'], [844, 433, '2014', '0%']];
+    label('核电占日本发电量的比重', 96, 84, { size: 34, weight: 600 });
+    for (let index = 0; index < 4; index++) {
+      const y = 153 + 93 * index;
+      rules([[108, y], [894, y]], line, 1, .74, index === 3 ? [] : [4, 7]);
+    }
+    for (let i = 0; i < chart.length; i++) {
+      const [x, y, year, value] = chart[i];
+      if (i > 0) {
+        const [px, py] = chart[i - 1];
+        const fraction = reveal(.45 + (i - 1) * .62, 1.2);
+        rules([[px, py], [px + (x - px) * fraction, py + (y - py) * fraction]], accent, 3.6);
+      }
+      const indicated = reveal(.2 + .68 * i, .9);
+      disc(x, y, 7, accent, indicated);
+      label(value, x, y - 34, {
+        color: pale, size: i === 0 ? 43 : 31, weight: 600, face: mono,
+        align: i === 0 ? 'left' : 'center', opacity: indicated,
+      });
+      label(year, x, 477, { color: muted, size: 25, align: 'center', face: mono });
+    }
+    label('财年', 903, 477, { size: 20, align: 'right', color: muted });
+  }
+
+  function arrows() {
+    label('三支箭', 83, 104, { size: 48, weight: 600 });
+    const origins = [195, 290];
+    const methods = [
+      [169, '大规模货币宽松', accent],
+      [283, '灵活运用财政政策', pale],
+      [397, '促进增长的结构改革', secondary],
+    ];
+    disc(...origins, 27, pale, .47, true);
+    disc(...origins, 10, accent, .88);
+    methods.forEach(([endY, text, color], index) => {
+      const growth = reveal(.22 + index * .22, 1.4);
+      const [x, y] = wavePath(origins, [330, (origins[1] + endY) / 2], [580, endY], growth, color, 3.5, .82);
+      rules([[x - 17, y - 11], [x, y], [x - 17, y + 11]], color, 3.5, growth);
+      label(text, 615 + 25 * (1 - growth), endY, { size: 28, opacity: growth, weight: 600 });
+    });
+    label('日本银行通胀目标  2%', 83, 475, { size: 24, color: muted });
+  }
+
+  function securityDebate() {
+    const amount = reveal(.1, 1.1);
+    documentSheet(281, 274, 268, 315, -.095, '宪法第九条', amount);
+    documentSheet(341, 286, 253, 303, .06, '安保法制', reveal(.25, 1.1), true);
+    label('有限行使集体自卫权', 542, 183, { size: 34, weight: 600 });
+    rules([[545, 238], [892, 238]], line, 1.5);
+    const examples = [[285, '政府强调加强同盟协作', accent], [336, '反对者担忧卷入战争', secondary], [388, '国会外出现大规模抗议', muted]];
+    examples.forEach(([y, name, color], index) => {
+      const rise = reveal(.63 + .24 * index, 1.05);
+      disc(551, y, 5.6, color, rise);
+      label(name, 574, y, { size: 24, opacity: rise });
+    });
+  }
+
+  function pact() {
+    const cx = 690;
+    const cy = 289;
+    const radius = 146;
+    disc(cx, cy, radius, muted, .38, true, 1.5);
+    disc(cx, cy, radius - 25, muted, .24, true, 1.5);
+    const active = 11 * reveal(.22, 2.8);
+    for (let i = 0; i < 11; i++) {
+      const angle = -Math.PI / 2 + i * Math.PI * 2 / 11;
+      const x = cx + Math.cos(angle) * radius;
+      const y = cy + Math.sin(angle) * radius;
+      const shown = clamp(active - i);
+      if (i > 0) {
+        const prev = angle - Math.PI * 2 / 11;
+        rules([[cx + Math.cos(prev) * radius, cy + Math.sin(prev) * radius], [x, y]], accent, 1.4, shown * .57);
+      }
+      disc(x, y, 9 + 4 * shown, shown > .5 ? accent : line, .9);
+    }
+    label('11', cx, cy - 11, { size: 109, align: 'center', face: mono, weight: 600 });
+    label('签署国', cx, cy + 60, { size: 25, color: muted, align: 'center' });
+
+    label('CPTPP', 73, 198, { size: 85, face: mono, weight: 700 });
+    label('跨太平洋贸易协定', 79, 276, { size: 34 });
+    rules([[80, 329], [424, 329]], accent, 2, .79);
+    label('2018 年 12 月对首批成员生效', 79, 371, { size: 22, color: muted });
+  }
+
+  function flightBoard() {
+    label('跨境往来骤减', 76, 96, { size: 36, weight: 600 });
+    const letters = '2020';
+    const postponed = reveal(.82, 1.8);
+    const flip = Math.sin(Math.PI * postponed);
+    for (let i = 0; i < 4; i++) {
+      const x = 104 + 171 * i;
+      box(x, 170, 150, 203, pale, .055);
+      box(x, 170, 150, 203, muted, .47, true);
+      ctx.save();
+      ctx.translate(x + 75, 273);
+      if (i === 3) ctx.scale(1, 1 - .83 * flip);
+      label(i === 3 && postponed > .5 ? '1' : letters[i], 0, 0, {
+        size: 133, align: 'center', face: mono, weight: 600, color: i === 3 ? accent : pale,
+      });
+      ctx.restore();
+      rules([[x, 272], [x + 150, 272]], colors.ink, 3, .83);
+    }
+    const sweepHeight = 175 * reveal(1.2, 2.2);
+    rules([[831, 179], [831, 179 + sweepHeight]], accent, 3, .9);
+    label('延期', 845, 264, { size: 26, color: accent, opacity: reveal(.6, 1.2) });
+    label('保留名称「东京 2020」', 103, 430, { size: 27, color: muted });
+  }
+
+  function stadium() {
+    const cx = 537;
+    const cy = 315;
+    for (let ring = 0; ring < 11; ring++) {
+      oval(cx, cy, 345 - ring * 12, 111 - ring * 3.2, ring > 6 ? muted : line, ring > 6 ? 1.7 : 1, .5 + .035 * ring);
+    }
+    for (let ring = 0; ring < 5; ring++) {
+      oval(cx, cy, 195 - ring * 12, 57 - ring * 3.8, ring === 0 ? accent : secondary, 1.8, .52 + .08 * ring);
+    }
+    const headingMotion = reveal(.1, .88);
+    label('东京 2020', 94, 107 + (1 - headingMotion) * 25, { size: 54, weight: 700 });
+    label('开幕  2021.07.23', 879, 122, { size: 26, align: 'right', face: mono, color: muted });
+    const torchMotion = reveal(.36, 2);
+    const angle = Math.PI - torchMotion * Math.PI * 1.61;
+    const x = cx + Math.cos(angle) * 195;
+    const y = cy + Math.sin(angle) * 57;
+    disc(x, y, 25, accent, .2);
+    disc(x, y, 9, accent, .98);
+    label('东京等地的赛场多数没有观众', 499, 481, { size: 25, color: muted, align: 'center' });
+  }
+
+  function strategy() {
+    documentSheet(229, 284, 230, 304, -.14, '安全保障战略', reveal(.08, 1.1));
+    documentSheet(336, 287, 235, 314, -.025, '国家防卫战略', reveal(.36, 1.1));
+    documentSheet(443, 288, 240, 321, .11, '防卫力量整备计划', reveal(.58, 1.1), true);
+    label('约 2%', 618, 244, { size: 88, weight: 650, color: accent });
+    label('防卫及相关预算目标', 626, 336, { size: 28 });
+    label('2027 财年，占制定时 GDP', 626, 390, { size: 22, color: muted });
+    label('2022 年 12 月公布三份文件', 87, 480, { size: 23, color: muted });
+  }
+
+  function visitors() {
+    label('访日外客人次', 92, 82, { size: 36, weight: 600 });
+    label('万人次', 903, 84, { size: 21, color: muted, align: 'right' });
+    const rows = [[2019, 3188], [2022, 383], [2023, 2507], [2024, 3687]];
+    const base = 441;
+    for (let i = 0; i < 4; i++) {
+      const y = base - 75 * i;
+      rules([[91, y], [905, y]], line, 1, .75, i ? [4, 6] : []);
+    }
+    rows.forEach(([year, number], index) => {
+      const x = 185 + index * 210;
+      const h = number * .075 * reveal(.11 + index * .21, 1.6);
+      const color = index === 3 ? accent : index === 1 ? muted : secondary;
+      box(x - 61, base - h, 122, h, color, index === 3 ? .94 : .57);
+      label(String(number), x, Math.min(base - 27, base - h - 23), { size: 32, align: 'center', face: mono, opacity: reveal(.23 + index * .21, .7), weight: 700 });
+      label(String(year), x, 480, { size: 26, align: 'center', face: mono, color: muted });
+    });
+  }
+
+  function rate() {
+    const progress = reveal(.4, 2.2);
+    const left = 118;
+    const right = 880;
+    const middle = (left + right) / 2;
+    const y = 296;
+    label('短期政策利率', 93, 101, { size: 37, weight: 600 });
+    label('2024 年 3 月', 901, 102, { size: 22, color: muted, align: 'right' });
+    box(middle, y - 19, (right - middle) * progress, 38, accent, .18);
+    rules([[left, y], [right, y]], muted, 2, .68);
+    rules([[middle, y], [middle + (right - middle) * progress, y]], accent, 3, .88);
+    for (let i = 0; i <= 10; i++) {
+      const dx = left + (right - left) * i / 10;
+      const half = i % 5 ? 7 : 16;
+      rules([[dx, y - half], [dx, y + half]], i % 5 ? muted : pale, 1.65);
+    }
+    for (const [x, val] of [[left, '−0.1%'], [middle, '0%'], [right, '0.1%']]) {
+      label(val, x, y + 58, { size: 31, align: 'center', face: mono });
+    }
+    const cx = left + (right - left) * .64 * progress;
+    const [x, endY] = wavePath([left, y - 27], [(left + cx) / 2, y - 178], [cx, y - 27], 1, accent, 2.7, .66);
+    disc(x, endY, 7, accent, .94);
+    label('结束负利率', 119, 444, { size: 27, color: muted });
+    label('新目标区间 0% 至 0.1%', 884, 444, { size: 29, color: accent, align: 'right' });
+  }
+
+  function wafer() {
+    label('熊本', 83, 170, { size: 65, weight: 700 });
+    label('JASM 晶圆厂', 88, 244, { size: 30 });
+    label('2024 年 2 月开幕', 88, 318, { size: 23, color: muted });
+    label('年底开始量产', 88, 367, { size: 23, color: muted });
+    const cx = 678;
+    const cy = 287;
+    const r = 183;
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.rotate(-.41 + .29 * reveal(.1, 2.6));
+    ctx.beginPath();
+    ctx.arc(0, 0, r, 0, 2 * Math.PI);
+    ctx.clip();
+    box(-r, -r, r * 2, r * 2, accent, .11);
+    const stripe = 355 - 720 * reveal(0, 3.05);
+    const gradient = ctx.createLinearGradient(stripe - 104, -182, stripe + 104, 182);
+    gradient.addColorStop(0, 'transparent');
+    gradient.addColorStop(.49, secondary);
+    gradient.addColorStop(1, 'transparent');
+    box(-r, -r, r * 2, r * 2, gradient, .31);
+    for (let row = -6; row <= 5; row++) {
+      for (let col = -6; col <= 5; col++) {
+        const x = col * 29 + 2;
+        const y = row * 29 + 2;
+        const phase = Math.sin((row * 31 + col * 57) * .71) * .5 + .5;
+        box(x, y, 24, 24, (row + col + 12) % 3 === 0 ? secondary : accent, .11 + phase * .37);
+        rules([[x + 4, y + 4], [x + 19, y + 4], [x + 19, y + 20]], pale, .94, .21 + .36 * phase);
+        rules([[x + 8, y + 8], [x + 8, y + 16], [x + 15, y + 16]], pale, .84, .26 + .37 * phase);
+      }
+    }
+    ctx.restore();
+    disc(cx, cy, r, pale, .7, true, 2);
+    disc(cx, cy, r + 13, muted, .37, true);
+  }
+
+  function expoRing() {
+    const centerX = 644;
+    const centerY = 310;
+    const ringReveal = reveal(.16, 2.2);
+    const count = 112;
+    for (let beam = 0; beam < count; beam++) {
+      const angle = 2 * Math.PI * beam / count - Math.PI / 2;
+      const x = centerX + Math.cos(angle) * 246;
+      const y = centerY + Math.sin(angle) * 99;
+      const show = clamp(ringReveal * count - beam);
+      rules([[x, y], [x, y + 33]], beam % 4 ? secondary : pale, 2, show * .73);
+      rules([[x, y], [centerX + Math.cos(angle) * 193, centerY + Math.sin(angle) * 78]], accent, 2.2, show * (beam % 3 === 0 ? .89 : .54));
+    }
+    oval(centerX, centerY, 246, 99, pale, 2.2, ringReveal * .74);
+    oval(centerX, centerY, 193, 78, pale, 2.2, ringReveal * .63);
+    oval(centerX, centerY + 34, 246, 99, muted, 1.6, ringReveal * .71);
+    label('大阪关西世博会', 77, 136, { size: 46, weight: 650 });
+    label('约 2902 万', 80, 238, { size: 52, color: accent, weight: 650 });
+    label('总入场人次', 86, 300, { size: 23, color: muted });
+    label('2025 年 4—10 月', 86, 411, { size: 23, color: muted });
+    label('大屋根环形建筑示意', 926, 476, { size: 20, color: muted, align: 'right' });
+  }
+
+  function parliament() {
+    const spread = reveal(.1, 1.55);
+    ctx.save();
+    ctx.translate(700, 352);
+    ctx.globalAlpha *= spread;
+    const tiers = [[-216, 0, 432, 50], [-196, -21, 391, 22], [-76, -64, 152, 64], [-61, -102, 122, 39], [-42, -142, 84, 43], [-25, -173, 50, 31]];
+    tiers.forEach(([x, y, w, h]) => {
+      box(x, y, w, h, pale, .1);
+      box(x, y, w, h, muted, .67, true);
+    });
+    rules([[-25, -173], [0, -194], [25, -173]], pale, 1.7, .8);
+    for (let i = 0; i < 18; i++) {
+      const x = -197 + i * 23;
+      box(x, 11, 8, 24, pale, .33);
+    }
+    rules([[-239, 58], [239, 58]], accent, 2, .72);
+    ctx.restore();
+    label('高市早苗', 82, 206, { size: 64, weight: 700 });
+    label('日本首位女性首相', 87, 293, { size: 30, color: accent });
+    label('2025.10.21  国会首次指名', 89, 391, { size: 22, color: muted });
+    label('2026.02  再次获得国会指名', 89, 439, { size: 22, color: muted });
+  }
+
+  function census() {
+    const ageBands = [
+      ['0—14 岁', 10.9, secondary],
+      ['15—64 岁', 59.8, pale],
+      ['65 岁及以上', 29.4, accent],
+    ];
+    label('2025 年人口普查', 86, 85, { size: 30, color: muted });
+    label('约 1.230 亿', 80, 186, { size: 82, weight: 700 });
+    label('较 2020 年减少', 907, 139, { size: 23, color: muted, align: 'right' });
+    label('317 万', 907, 204, { size: 46, color: accent, align: 'right', weight: 650 });
+
+    const start = 86;
+    const span = 821;
+    const motion = reveal(.31, 1.74);
+    box(start, 287, span, 60, pale, .095);
+    let cursor = start;
+    for (const [name, share, color] of ageBands) {
+      const segment = share / 100.1 * span;
+      const projected = Math.min(segment, Math.max(0, motion * span - (cursor - start)));
+      box(cursor, 287, projected, 60, color, .86);
+      cursor += segment;
+    }
+    ageBands.forEach(([name, share, color], i) => {
+      const left = 87 + 280 * i;
+      disc(left + 5, 405, 5, color);
+      label(name, left + 23, 404, { size: 23, color: muted });
+      label(`${share.toFixed(1)}%`, left, 466, { size: 39, face: mono, weight: 650, color: i === 2 ? accent : pale });
+    });
+  }
+
+  const sceneDrawers = [
+    [reform, postal, election],
+    [earthquake, fukushima, energy],
+    [arrows, securityDebate, pact],
+    [flightBoard, stadium, strategy],
+    [visitors, rate, wafer],
+    [expoRing, parliament, census],
+  ];
+  sceneDrawers[chapter - 6][shot]();
+}
+
+(() => {
+  const get = (id) => document.getElementById(id);
+  const stage = get("film-stage");
+  const stageCopy = get("stage-copy");
+  const stageArt = get("stage-art");
+  const canvas = stageArt.querySelector("canvas");
+  const context = canvas.getContext("2d");
+  const play = get("play");
+  const previous = get("previous");
+  const next = get("next");
+  const seek = get("seek");
+  const speed = get("speed");
+  const chapterGrid = get("chapter-grid");
+  const sources = get("sources");
+  const motion = matchMedia("(prefers-reduced-motion: reduce)");
+  const chapters = JSON.parse(get("story-data").textContent);
+  const mapData = JSON.parse(get("map-data").textContent);
+  const mapViews = Object.fromEntries(Object.entries(mapData).map(([name, view]) => [
+    name, { ...view, terrain: new Path2D(view.land), islands: new Path2D(view.home) },
+  ]));
+  const palette = [
+    ["#f18b69", "#b7ac91"], ["#e7ad72", "#aea8da"], ["#88d0b6", "#dfb27d"],
+    ["#e9b668", "#72b6c5"], ["#f49476", "#7cb9c4"], ["#9ebdd9", "#dbaa88"],
+    ["#a3cda4", "#dfaa77"], ["#81bfdc", "#d58f84"], ["#ec917f", "#a9adc9"],
+    ["#8accbd", "#a79bc6"], ["#a7d2a7", "#efaa8e"], ["#ecc285", "#98c6bc"],
+  ];
+  const mapScenes = new Set(["0:0", "2:2", "5:1", "7:0"]);
+  const artDescriptions = [
+    ["地图标出广岛、长崎与东京", "新宪法与战后社会改革", "朝鲜半岛与日本之间的物资供应示意"],
+    ["旧金山和约与日美安保协议", "政党重组形成五五年体制", "安保条约与街头抗议"],
+    ["东海道新干线往返东京和新大阪", "高速增长与公害治理", "冲绳施政权与中日邦交"],
+    ["能源供给受冲击与制造业节能", "日美机动车产量比较", "汽车出口限制与在美国设厂"],
+    ["广场协议与每美元兑换日元数", "日本半导体与信贷扩张", "日本资产价格见顶"],
+    ["资产缩水和债务压力", "神户和东京的1995年大事件", "银行救助与零利率"],
+    ["处置不良贷款和银行改革", "邮政民营化立法", "2009年众议院席位比较"],
+    ["东北外海地震震中、仙台与福岛", "福岛核电站事故时的供电和冷却变化", "从2010财年到2014财年的核电发电比例"],
+    ["安倍经济学的三支箭", "安保法制实施节点", "跨太平洋伙伴关系协定"],
+    ["疫情导致跨境旅行减少", "东京奥运延期一年", "2022年日本安保战略"],
+    ["访日游客人次数量对比", "日本终止负利率", "熊本晶圆厂"],
+    ["大阪世博会大屋顶环", "高市早苗两次组阁", "2025年日本普查的年龄分布"],
+  ];
+
+  let total = 0;
+  const scenes = chapters.flatMap((chapter, chapterIndex) =>
+    chapter.scenes.map((shot, shotIndex) => {
+      const duration = Math.max(15, Math.min(34, 4 + shot.text.length * .175));
+      const scene = { ...shot, chapter, chapterIndex, shotIndex, start: total, duration };
+      total += duration;
+      return scene;
+    }),
+  );
+  const chapterStarts = chapters.map((_, chapterIndex) => scenes.findIndex((scene) => scene.chapterIndex === chapterIndex));
+  const clamp = (value, low, high) => Math.min(high, Math.max(low, value));
+  const ease = (t) => 1 - (1 - clamp(t, 0, 1)) ** 3;
+  const timeText = (seconds) => {
+    const whole = Math.floor(seconds);
+    return Math.floor(whole / 60) + ":" + String(whole % 60).padStart(2, "0");
+  };
+
+  let index = 0;
+  let position = 0;
+  let playing = false;
+  let lastFrame = 0;
+  let lastPaint = 0;
+  let frame = 0;
+  let preview = null;
+  let shownChapter = -1;
+  let currentSecond = -1;
+  let canvasScale = 1;
+  let canvasOffsetX = 0;
+  let canvasOffsetY = 0;
+  // Effects use scene time, in seconds. Rate changes reschedule events without
+  // speeding up the oscillators, so the same chimes keep their pitch.
+  const soundButton = get("sound");
+  const volume = get("volume");
+  const soundLabel = get("sound-label");
+  let audioMuted = false;
+  let lastVolume = Number(volume.value);
+  let audio;
+  let master;
+  let noise;
+  let cueGroup;
+  let seekDelay;
+
+  function updateSoundControls() {
+    const audible = !audioMuted && Number(volume.value) > 0;
+    soundButton.setAttribute("aria-pressed", String(audible));
+    soundLabel.textContent = audible ? "音效开" : "音效关";
+    volume.setAttribute("aria-valuetext", volume.value + "%");
+    if (master) {
+      const amount = audible ? (Number(volume.value) / 100) ** 1.5 : 0;
+      master.gain.setTargetAtTime(amount, audio.currentTime, .012);
+    }
+  }
+
+  function stopScore() {
+    clearTimeout(seekDelay);
+    if (!cueGroup) return;
+    const { bus, voices } = cueGroup;
+    const now = audio.currentTime;
+    bus.gain.cancelScheduledValues(now);
+    bus.gain.setTargetAtTime(0, now, .008);
+    for (const voice of voices) voice.stop(now + .045);
+    cueGroup = null;
+  }
+
+  function soundUnavailable() {
+    stopScore();
+    audioMuted = true;
+    updateSoundControls();
+    soundLabel.textContent = "重试音效";
+  }
+
+  function prepareSound() {
+    if (audioMuted) return;
+    try {
+      if (!audio || audio.state === "closed") {
+        const AudioEngine = window.AudioContext || window.webkitAudioContext;
+        audio = new AudioEngine();
+        master = audio.createGain();
+        master.gain.value = 0;
+        const limiter = audio.createDynamicsCompressor();
+        limiter.threshold.value = -13;
+        limiter.knee.value = 10;
+        limiter.ratio.value = 3;
+        limiter.attack.value = .004;
+        limiter.release.value = .16;
+        master.connect(limiter).connect(audio.destination);
+        noise = audio.createBuffer(1, audio.sampleRate * 3, audio.sampleRate);
+        const samples = noise.getChannelData(0);
+        for (let i = 0; i < samples.length; i++) samples[i] = Math.random() * 2 - 1;
+      }
+      if (audio.state !== "running") audio.resume().catch(soundUnavailable);
+      updateSoundControls();
+    } catch {
+      soundUnavailable();
+    }
+  }
+
+  function playScore(transition = playing ? cut : null) {
+    stopScore();
+    if (!audio || audioMuted || audio.state === "closed" || (!playing && !transition)) return;
+    const scene = scenes[index];
+    const rate = playing ? Number(speed.value) : 1;
+    const offset = playing ? position - scene.start : 0;
+    const start = audio.currentTime + .018;
+    const bus = audio.createGain();
+    bus.connect(master);
+    const voices = new Set();
+    cueGroup = { bus, voices };
+
+    // A voice can be a pitched partial or a moving band of filtered noise.
+    // On a seek, restore only the audible portion of each envelope.
+    function voice(at, length, hz, endHz, level, attack, pan, endPan, filter = "") {
+      const elapsed = Math.max(0, offset - at);
+      if (length - elapsed < .012 || at > scene.duration) return;
+      const begin = start + Math.max(0, at - offset) / rate;
+      const end = begin + (length - elapsed) / rate;
+      const progress = elapsed / length;
+      const source = filter ? audio.createBufferSource() : audio.createOscillator();
+      const gain = audio.createGain();
+      let destination = source;
+      if (filter) {
+        source.buffer = noise;
+        source.loop = true;
+        const band = audio.createBiquadFilter();
+        band.type = filter;
+        band.Q.value = filter === "bandpass" ? .85 : .54;
+        source.connect(band);
+        destination = band;
+      }
+      const frequency = destination.frequency;
+      frequency.setValueAtTime(hz * (endHz / hz) ** progress, begin);
+      frequency.exponentialRampToValueAtTime(endHz, end);
+      const peak = Math.min(end - .003, begin + Math.max(.004, (attack - elapsed) / rate));
+      const decay = Math.max(0, (elapsed - attack) / (length - attack));
+      gain.gain.setValueAtTime(0, begin);
+      gain.gain.linearRampToValueAtTime(level * .001 ** decay, peak);
+      gain.gain.exponentialRampToValueAtTime(.000012, end);
+      destination.connect(gain);
+      if (audio.createStereoPanner) {
+        const stereo = audio.createStereoPanner();
+        stereo.pan.setValueAtTime(pan + (endPan - pan) * progress, begin);
+        stereo.pan.linearRampToValueAtTime(endPan, end);
+        gain.connect(stereo).connect(bus);
+      } else {
+        gain.connect(bus);
+      }
+      voices.add(source);
+      source.onended = () => voices.delete(source);
+      if (filter) source.start(begin, Math.random() * 2.9);
+      else source.start(begin);
+      source.stop(end + .005);
+    }
+
+    function tone(at, length, hz, level, attack = .012, pan = 0, endHz = hz, endPan = pan) {
+      voice(at, length, hz, endHz, level, attack, pan, endPan);
+    }
+    function air(at, length, hz, endHz, level, attack, pan = 0, endPan = pan) {
+      voice(at, length, hz, endHz, level, attack, pan, endPan, "bandpass");
+    }
+    function chime(at, hz, level, pan, length = 2.5) {
+      tone(at, length, hz, level, .012, pan);
+      tone(at + .003, length * .69, hz * 2.009, level * .29, .006, pan * .65);
+      tone(at, length * .29, hz * 3.98, level * .09, .004, pan);
+      tone(at + .108, length * .8, hz * 1.001, level * .16, .04, -pan);
+    }
+    function knock(at, pitch = 290, level = .095, pan = 0) {
+      air(at, .085, 2200, 630, level * .83, .003, pan);
+      tone(at, .19, pitch, level, .003, pan, pitch * .73);
+      tone(at + .005, .067, pitch * 1.87, level * .36, .004, pan);
+    }
+    function paper(at, pan) {
+      air(at, .67, 790, 3350, .12, .22, -pan, pan);
+      air(at + .14, .52, 3250, 890, .095, .08, -pan, pan);
+      air(at + .27, .14, 2300, 4980, .055, .015, pan);
+      knock(at + .39, 172, .075, pan);
+    }
+    function city(at, level = .055) {
+      air(at, 7.4, 270, 470, level, 1.4, -.4, .52);
+      air(at + 1.3, 5.3, 1230, 580, level * .42, 1.7, .45, -.28);
+    }
+    function rolling(at) {
+      air(at, 7, 250, 130, .22, 2.9, -.78, .8);
+      air(at + .45, 6.4, 970, 320, .12, 2.75, -.76, .74);
+      tone(at + .35, 6.1, 158, .052, 2.6, -.58, 91, .72);
+      tone(at + .6, 5.7, 314, .026, 2.38, -.72, 193, .78);
+      for (let i = 0; i < 13; i++) {
+        const pan = -.73 + i * .12;
+        const level = .024 + .034 * Math.sin(i / 12 * Math.PI);
+        knock(at + .28 + i * .48, 173, level, pan);
+        knock(at + .356 + i * .48, 136, level * .62, pan);
+      }
+    }
+    function scan(at, direction) {
+      air(at, 1.85, 830, 3150, .054, .51, -.5 * direction, .5 * direction);
+      tone(at + .08, 1.63, 476, .031, .52, -.53 * direction, 928, .55 * direction);
+      chime(at + 1.26, 988, .037, .4 * direction, .78);
+    }
+    function ticks(at, count, spacing, pitch = 425) {
+      for (let i = 0; i < count; i++) {
+        knock(at + spacing * i, pitch * (1 + .085 * (i % 3)), .045 + .022 * (i % 2), -.3 + .6 * i / count);
+      }
+    }
+
+    // A broad iris has a lower, longer sound than the cut between two shots.
+    if (transition && !transition.dissolve) {
+      const { direction, chapter } = transition;
+      air(0, chapter ? 1.13 : .76, chapter ? 165 : 510, chapter ? 715 : 1430,
+        chapter ? .14 : .095, chapter ? .42 : .28, -.52 * direction, .55 * direction);
+      if (chapter) {
+        tone(.045, 1.3, 146.83, .076, .38, -.16, 110, .16);
+        chime(.38, 293.66, .068, .22 * direction, 1.6);
+      } else {
+        knock(.32, 226, .052, direction * .2);
+      }
+    }
+    if (!playing) return;
+
+    const style = [
+      "projector", "seal", "assembly",
+      "treaties", "merge", "assemblyHall",
+      "rail", "industry", "diplomacy",
+      "oil", "motors", "production",
+      "currency", "chips", "market",
+      "debt", "memory", "bank",
+      "accounts", "postal", "vote",
+      "tide", "coast", "energy",
+      "policy", "debate", "pact",
+      "flaps", "stadium", "papers",
+      "travel", "rates", "factory",
+      "wood", "diet", "census",
+    ][index];
+    const close = scene.duration - 3.2;
+    switch (style) {
+      case "projector":
+        knock(.04, 255, .115, -.24);
+        knock(.126, 320, .075, -.16);
+        chime(.23, 293.66, .145, .08, 4.4);
+        chime(.83, 440, .081, .26, 3.3);
+        air(.15, 8, 1280, 560, .036, .75);
+        for (let i = 0; i < 18; i++) air(.22 + i * .132, .055, 1450, 620, .037 * (1 - i / 26), .004, -.25);
+        paper(8.2, .38);
+        break;
+      case "seal":
+      case "treaties":
+      case "papers":
+      case "debate":
+      case "accounts":
+      case "diet":
+        paper(.09, -.42);
+        if (style === "treaties" || style === "papers") paper(.54, .36);
+        if (style === "papers") paper(.86, .53);
+        if (style === "seal" || style === "diet") knock(1.19, 145, .19, .07);
+        if (style === "debate") city(3.6, .08);
+        if (style === "accounts") ticks(1.03, 5, .14);
+        air(8.1, 1.18, 2420, 1380, .047, .17, -.34, .4);
+        knock(9.27, 366, .055, .32);
+        break;
+      case "assembly":
+      case "production":
+      case "industry":
+        for (const at of [.35, 3.71, 7.07, 10.43, 13.79]) {
+          air(at, 1.63, 410, 960, .071, .34, -.5, .35);
+          knock(at + .34, 155, .091, -.3);
+          knock(at + .55, 236, .06, .21);
+        }
+        break;
+      case "assemblyHall":
+      case "stadium":
+        city(.1, .10);
+        city(7.4);
+        if (style === "stadium") air(.56, 2.5, 660, 1400, .104, .7, -.55, .62);
+        else ticks(.6, 6, .52, 147);
+        break;
+      case "rail":
+        rolling(.02);
+        chime(7.22, 587.33, .092, .5);
+        chime(7.68, 440, .071, .4);
+        city(10.3);
+        break;
+      case "diplomacy":
+      case "merge":
+      case "pact":
+        chime(.3, 392, .087, -.44);
+        chime(.89, 587.33, .077, .44);
+        if (style === "pact") ticks(.33, 11, .2, 540);
+        paper(6.75, .34);
+        break;
+      case "oil":
+        tone(.19, 2.15, 155, .099, .26, -.3, 81);
+        air(.4, 1.54, 450, 182, .17, .33);
+        knock(.97, 133, .13);
+        city(4.15);
+        break;
+      case "motors":
+      case "travel":
+        for (const at of [.12, 1.05]) {
+          tone(at, 2.24, 98, .061, .55, -.6, 195, .45);
+          air(at, 2.45, 345, 1280, .093, .52, -.58, .6);
+        }
+        city(5.3);
+        break;
+      case "chips":
+      case "factory":
+        scan(.1, style === "factory" ? -1 : 1);
+        if (style === "chips") {
+          scan(8.1, 1);
+          scan(16.2, 1);
+        } else ticks(4, 5, .39, 340);
+        break;
+      case "currency":
+      case "market":
+      case "debt":
+      case "energy":
+      case "bank":
+        [392, 329.63, 246.94].forEach((hz, i) => chime(.24 + i * .46, hz, .074, -.32 + .3 * i, 1.72));
+        if (style === "market") air(.73, 2.2, 1870, 230, .137, .29, -.2, .54);
+        else paper(7.3, .25);
+        break;
+      case "memory":
+      case "tide":
+      case "coast":
+        air(.12, 5.43, 116, 235, .155, 1.5, -.28, .21);
+        air(.7, 6.28, 435, 1150, .049, 1.91, -.4, .29);
+        tone(.22, 4.9, 88, .077, .91, 0, 73.42);
+        air(9, 6.2, 220, 400, .068, 1.65);
+        break;
+      case "postal":
+      case "vote":
+      case "flaps":
+        if (style === "postal") paper(.09, -.22);
+        ticks(style === "flaps" ? .88 : .18, style === "vote" ? 15 : 6, .121, 325);
+        knock(style === "vote" ? 2.36 : 1.69, 155, .12, .34);
+        city(6.4);
+        break;
+      case "wood":
+      case "policy":
+      case "rates":
+      case "census":
+        if (style === "wood") ticks(.22, 12, .158, 220);
+        [293.66, 440, 587.33].forEach((hz, i) => chime(.36 + .39 * i, hz, .078, -.31 + i * .31));
+        if (style === "census") {
+          chime(close - 1, 392, .082, -.28);
+          chime(close, 293.66, .107, .27, 3);
+        }
+        break;
+    }
+    // Gentle room tone leaves space between the short foreground effects.
+    const distance = scene.chapterIndex % 3;
+    air(1.75, scene.duration - 2, 280 + distance * 85, 640, .036, 6.7, -.36, .27);
+    air(scene.duration * .44, scene.duration * .54, 720, 215, .028, 5.3, .26, -.23);
+    // Quiet, staggered harmonics connect the opening cues with the next cut.
+    // Leave unpitched space under accounts of natural disasters and loss.
+    if (!["memory", "tide", "coast"].includes(style)) {
+      const root = [146.83, 130.81, 196, 164.81, 146.83, 123.47, 130.81, 110, 146.83, 130.81, 164.81, 146.83][scene.chapterIndex];
+      const span = scene.duration;
+      const fifth = root * 1.5;
+      tone(span * .17, span * .56, root, .016, span * .29, -.32, root * .999, .04);
+      tone(span * .29, span * .54, fifth, .011, span * .29, .35, fifth * 1.002, .08);
+      tone(span * .53, span * .46, root * 2, .012, span * .27, .12, root * 2, -.18);
+    }
+  }
+
+  // Keep the composited frame, including any unfinished wipe, when the
+  // viewer steps quickly through several shots.
+  const outgoing = document.createElement("canvas");
+  const outgoingContext = outgoing.getContext("2d");
+  const titles = [get("scene-chapter"), get("scene-year"), get("scene-title"), get("scene-caption")];
+  let cut = null;
+  let titleAnimations = [];
+
+  function cancelCut() {
+    cut = null;
+    for (const animation of titleAnimations) animation.cancel();
+    titleAnimations = [];
+  }
+
+  function prepareCut(from, to) {
+    const chapter = scenes[from].chapterIndex !== scenes[to].chapterIndex;
+    const direction = to > from ? 1 : -1;
+    const dissolve = to === from;
+    const transition = { chapter, direction, dissolve, duration: dissolve ? .46 : chapter ? 1.12 : .79 };
+    cancelCut();
+    if (motion.matches) return transition;
+    if (outgoing.width !== canvas.width || outgoing.height !== canvas.height) {
+      outgoing.width = canvas.width;
+      outgoing.height = canvas.height;
+    }
+    outgoingContext.clearRect(0, 0, canvas.width, canvas.height);
+    outgoingContext.drawImage(canvas, 0, 0);
+    cut = transition;
+    return transition;
+  }
+
+  function animateTitles() {
+    if (!cut || !stageCopy.animate) return;
+    const { direction, duration, chapter } = cut;
+    const tempo = playing ? Number(speed.value) : 1;
+    titles.forEach((element, i) => {
+      if (!chapter && i === 0) return;
+      const distance = direction * (i === 1 ? 22 : i === 3 ? 6 : 11);
+      const animation = element.animate([
+        { opacity: .06, transform: "translateY(" + distance + "px)" },
+        { opacity: 1, transform: "translateY(0)" },
+      ], {
+        duration: duration * (i === 3 ? 390 : 610),
+        delay: duration * [52, 115, 202, 282][i],
+        easing: "cubic-bezier(.2,.7,.21,1)",
+        fill: "backwards",
+      });
+      animation.playbackRate = tempo;
+      titleAnimations.push(animation);
+    });
+  }
+
+  function paintCut(seconds, colors) {
+    if (!cut) return;
+    const fraction = clamp(seconds / cut.duration, 0, 1);
+    if (fraction >= 1) {
+      cut = null;
+      return;
+    }
+    const { chapter, direction } = cut;
+    const progress = fraction * fraction * (3 - 2 * fraction);
+    if (cut.dissolve) {
+      context.save();
+      context.globalAlpha = 1 - progress;
+      context.drawImage(outgoing, 0, 0, 1000, 570);
+      context.restore();
+      return;
+    }
+    const edge = new Path2D();
+    if (chapter) {
+      // The aperture grows out of the sun motif in the masthead.
+      edge.arc(500 - direction * 67, 289, 652 * progress, 0, Math.PI * 2);
+      edge.closePath();
+    } else {
+      const x = direction === 1 ? -112 + 1224 * progress : 1112 - 1224 * progress;
+      const outside = direction === 1 ? -145 : 1145;
+      edge.moveTo(outside, -30);
+      edge.lineTo(x + direction * 62, -30);
+      edge.lineTo(x - direction * 62, 600);
+      edge.lineTo(outside, 600);
+      edge.closePath();
+    }
+    const cover = new Path2D();
+    cover.rect(0, 0, 1000, 570);
+    cover.addPath(edge);
+    context.save();
+    context.clip(cover, "evenodd");
+    context.clearRect(0, 0, 1000, 570);
+    context.globalAlpha = 1 - .54 * progress;
+    const spread = chapter ? 19 * progress : 0;
+    context.drawImage(outgoing, -spread + direction * progress * (chapter ? 16 : -16), -spread * .57,
+      1000 + 2 * spread, 570 + 1.14 * spread);
+    context.restore();
+    context.save();
+    const light = Math.sin(Math.PI * fraction);
+    context.strokeStyle = colors.accent;
+    context.globalAlpha = .12 * light;
+    context.lineWidth = chapter ? 23 : 32;
+    context.stroke(edge);
+    context.globalAlpha = .83 * light;
+    context.lineWidth = 2.1;
+    context.stroke(edge);
+    context.restore();
+  }
+
+
+  const chapterButtons = chapters.map((chapter, chapterIndex) => {
+    const button = document.createElement("button");
+    const dates = document.createElement("span");
+    const name = document.createElement("span");
+    button.type = "button";
+    button.dataset.chapter = String(chapterIndex);
+    button.setAttribute("aria-current", "false");
+    button.style.setProperty("--chapter-color", palette[chapterIndex][0]);
+    dates.className = "chapter-span";
+    dates.textContent = chapter.years;
+    name.className = "chapter-name";
+    name.textContent = chapter.kicker;
+    button.append(dates, name);
+    button.addEventListener("click", () => {
+      changeTime(scenes[chapterStarts[chapterIndex]].start, true);
+      stage.scrollIntoView({ behavior: motion.matches ? "instant" : "smooth", block: "start" });
+    });
+    return button;
+  });
+  chapterGrid.append(...chapterButtons);
+  const segments = chapterStarts.map((start, i) => {
+    const end = chapterStarts[i + 1] === undefined ? total : scenes[chapterStarts[i + 1]].start;
+    const mark = document.createElement("span");
+    const from = scenes[start].start;
+    const duration = end - from;
+    mark.style.flexBasis = 100 * duration / total + "%";
+    get("scrub-segments").append(mark);
+    return { mark, from, duration, progress: -1 };
+  });
+
+  const seed = (index, multiplier) => {
+    const value = Math.sin(index * multiplier + 423.8) * 73581.781;
+    return value - Math.floor(value);
+  };
+  const filmGrain = Array.from({ length: 350 }, (_, i) => ({
+    x: seed(i, 29.12) * 1000,
+    y: seed(i, 39.45) * 570,
+    r: seed(i, 81.53) * 1.13 + .22,
+  }));
+
+  function colorsFor(chapterIndex) {
+    const [accent, secondary] = palette[chapterIndex];
+    return { ink: "#161617", pale: "#f5ead8", muted: "#c6b7a6", accent, secondary, line: "#5d534a" };
+  }
+
+  function drawMap(key, settings) {
+    const { x, y, width, height, places = [], links = [], arrival = 1 } = settings;
+    const palette = colorsFor(scenes[index].chapterIndex);
+    const view = mapViews[key];
+    if (!view) return;
+    const scale = Math.min(width / view.width, height / view.height);
+    const left = x + (width - view.width * scale) / 2;
+    const top = y + (height - view.height * scale) / 2;
+    const project = (point) => {
+      const [x, y] = view.points[point];
+      return [left + x * scale, top + y * scale];
+    };
+    const pathBetween = ([ax, ay], [bx, by], ratio) => {
+      const curve = Math.min(51, Math.hypot(bx - ax, by - ay) * .21);
+      return [ax + (bx - ax) * ratio, ay + (by - ay) * ratio - 4 * curve * ratio * (1 - ratio)];
+    };
+    context.save();
+    context.translate(left, top);
+    context.scale(scale, scale);
+    context.fillStyle = "#33312e";
+    context.strokeStyle = "#716257";
+    context.lineWidth = 1.05 / scale;
+    context.fill(view.terrain);
+    context.stroke(view.terrain);
+    context.fillStyle = palette.accent;
+    context.globalAlpha = .34;
+    context.fill(view.islands);
+    context.globalAlpha = .83;
+    context.strokeStyle = palette.accent;
+    context.lineWidth = 1.5 / scale;
+    context.stroke(view.islands);
+    context.restore();
+
+    context.save();
+    for (const [from, to] of links) {
+      if (!(view.points[from] && view.points[to])) continue;
+      const a = project(from);
+      const b = project(to);
+      context.beginPath();
+      context.moveTo(...a);
+      for (let i = 1; i <= 36; i++) context.lineTo(...pathBetween(a, b, clamp(arrival, 0, 1) * i / 36));
+      context.setLineDash([7, 6]);
+      context.lineWidth = 2;
+      context.strokeStyle = palette.accent;
+      context.stroke();
+      context.setLineDash([]);
+      context.beginPath();
+      const [cx, cy] = pathBetween(a, b, clamp(arrival, 0, 1));
+      context.arc(cx, cy, 5.5, 0, Math.PI * 2);
+      context.fillStyle = palette.accent;
+      context.fill();
+    }
+
+    const pinLabels = [];
+    context.font = '500 27px -apple-system, "PingFang SC", sans-serif';
+    context.textBaseline = "middle";
+    for (const [pinIndex, [label, point, side, labelOffset = -26]] of places.entries()) {
+      if (!view.points[point]) continue;
+      const [px, py] = project(point);
+      const pulse = clamp(arrival * 1.7 - .32 * pinIndex, 0, 1);
+      if (pulse < 1) {
+        context.beginPath();
+        context.arc(px, py, 11 + 30 * pulse, 0, Math.PI * 2);
+        context.strokeStyle = palette.accent;
+        context.lineWidth = 1.8;
+        context.globalAlpha = .8 * Math.sin(Math.PI * pulse);
+        context.stroke();
+        context.globalAlpha = 1;
+      }
+      const size = context.measureText(label).width + 12;
+      const direction = side ? (side === "left" ? -1 : 1) : px > x + width * .64 ? -1 : 1;
+      const tx = direction > 0 ? clamp(px + 16, 37, 960 - size) : clamp(px - 16 - size, 37, 960 - size);
+      let ty = clamp(py + labelOffset, 46, 490);
+      while (pinLabels.some((other) => Math.abs(ty - other.y) < 32 && tx < other.x + other.size && tx + size > other.x)) {
+        ty = ty < 450 ? ty + 35 : ty - 67;
+      }
+      pinLabels.push({ x: tx, y: ty, size });
+      context.beginPath();
+      context.moveTo(px, py);
+      context.lineTo(direction > 0 ? tx : tx + size, ty);
+      context.strokeStyle = palette.muted;
+      context.lineWidth = 1;
+      context.globalAlpha = .53;
+      context.stroke();
+      context.globalAlpha = 1;
+      context.beginPath();
+      context.arc(px, py, 11, 0, Math.PI * 2);
+      context.strokeStyle = palette.accent;
+      context.stroke();
+      context.beginPath();
+      context.arc(px, py, 5, 0, Math.PI * 2);
+      context.fillStyle = palette.accent;
+      context.fill();
+      context.fillStyle = "#1f1b19";
+      context.fillRect(tx - 4, ty - 16, size, 32);
+      context.fillStyle = palette.pale;
+      context.fillText(label, tx + 2, ty + 1);
+    }
+    context.restore();
+  }
+
+  function paintTexture(t, colors) {
+    const gradient = context.createRadialGradient(560, 267, 39, 550, 280, 497);
+    gradient.addColorStop(0, colors.accent + "26");
+    gradient.addColorStop(.59, colors.accent + "0a");
+    gradient.addColorStop(1, "#16161700");
+    context.fillStyle = gradient;
+    context.fillRect(0, 0, 1000, 570);
+
+    context.save();
+    context.fillStyle = colors.pale;
+    context.globalAlpha = .13;
+    context.beginPath();
+    for (const { x, y, r } of filmGrain) {
+      context.moveTo(x + r, y);
+      context.arc(x, y, r, 0, Math.PI * 2);
+    }
+    context.fill();
+    context.strokeStyle = colors.muted;
+    context.globalAlpha = .17;
+    context.lineWidth = 1;
+    const corners = [[29, 27, 1, 1], [971, 27, -1, 1], [29, 543, 1, -1], [971, 543, -1, -1]];
+    context.beginPath();
+    for (const [x, y, dx, dy] of corners) {
+      context.moveTo(x + dx * 20, y);
+      context.lineTo(x, y);
+      context.lineTo(x, y + dy * 20);
+    }
+    context.stroke();
+    context.restore();
+
+  }
+
+  function paint(time) {
+    if (!context) return;
+    const scene = scenes[index];
+    const offset = clamp(position - scene.start, 0, scene.duration);
+    const relative = preview === null ? (playing || cut || offset > .02 ? offset : 5.3) : (time - preview) / 1000;
+    const t = Math.min(scene.duration, Math.max(0, relative));
+    const entry = motion.matches ? 1 : ease(t / 2.15);
+    const p = clamp(t / scene.duration, 0, 1);
+    const colors = colorsFor(scene.chapterIndex);
+    context.setTransform(1, 0, 0, 1, 0, 0);
+    context.clearRect(0, 0, canvas.width, canvas.height);
+    context.setTransform(canvasScale, 0, 0, canvasScale, canvasOffsetX, canvasOffsetY);
+    paintTexture(t, colors);
+
+    context.save();
+    if (!motion.matches) {
+      const drift = Math.sin(p * Math.PI) * .022;
+      context.translate(500, 285);
+      context.scale(1 + drift, 1 + drift);
+      context.translate(-500, -285);
+    }
+    const graphics = { ctx: context, t, entry, p, colors, drawMap, reducedMotion: motion.matches };
+    if (scene.chapterIndex < 6) drawEarlyFilm(graphics, scene.chapterIndex, scene.shotIndex);
+    else drawLateFilm(graphics, scene.chapterIndex, scene.shotIndex);
+    context.restore();
+    paintCut(t, colors);
+  }
+
+  function resizeCanvas() {
+    const box = canvas.getBoundingClientRect();
+    const density = Math.min(2, window.devicePixelRatio || 1);
+    const width = Math.max(1, Math.round(box.width * density));
+    const height = Math.max(1, Math.round(box.height * density));
+    if (canvas.width !== width || canvas.height !== height) {
+      canvas.width = width;
+      canvas.height = height;
+    }
+    canvasScale = Math.min(width / 1000, height / 570);
+    canvasOffsetX = (width - 1000 * canvasScale) / 2;
+    canvasOffsetY = (height - 570 * canvasScale) / 2;
+    paint(performance.now());
+  }
+
+  function updateControls() {
+    play.dataset.playing = String(playing);
+    get("play-label").textContent = playing ? "暂停" : position >= total ? "重播" : "播放";
+    previous.disabled = index === 0;
+    next.disabled = index === scenes.length - 1;
+  }
+
+  function updateProgress() {
+    if (document.activeElement !== seek || playing) seek.value = String(Math.round(position / total * 1000));
+    const seconds = Math.floor(position);
+    if (currentSecond !== seconds) {
+      get("time-current").textContent = timeText(position);
+      seek.setAttribute("aria-valuetext", timeText(position) + "，" + scenes[index].year + "年，" + scenes[index].label);
+      currentSecond = seconds;
+    }
+    for (const segment of segments) {
+      const fraction = clamp((position - segment.from) / segment.duration, 0, 1);
+      const progress = Math.round(fraction * 250) / 250;
+      if (progress !== segment.progress) {
+        segment.mark.style.setProperty("--progress", String(progress));
+        segment.progress = progress;
+      }
+    }
+  }
+
+  function updateScene(transition) {
+    const { chapter, chapterIndex, year, label, text, shotIndex } = scenes[index];
+    stage.style.setProperty("--accent", palette[chapterIndex][0]);
+    get("scene-chapter").textContent = chapter.kicker;
+    get("scene-year").textContent = year;
+    get("scene-title").textContent = label;
+    get("scene-caption").textContent = text;
+    get("scene-index").textContent = String(index + 1).padStart(2, "0") + " / " + scenes.length;
+    stageArt.querySelector("canvas").setAttribute("aria-label", artDescriptions[chapterIndex][shotIndex]);
+    get("map-credit").hidden = !mapScenes.has(chapterIndex + ":" + shotIndex);
+    if (shownChapter !== chapterIndex) {
+      for (const [i, button] of chapterButtons.entries()) button.setAttribute("aria-current", String(i === chapterIndex));
+      get("current-chapter").textContent = "第 " + (chapterIndex + 1) + " 章";
+      get("chapter-description").textContent = chapter.lead;
+      const entries = chapter.sources.map((source) => {
+        const li = document.createElement("li");
+        const a = document.createElement("a");
+        a.textContent = source.label;
+        a.href = source.url;
+        a.target = "_blank";
+        a.rel = "noopener";
+        li.append(a);
+        return li;
+      });
+      get("sources-list").replaceChildren(...entries);
+      shownChapter = chapterIndex;
+    }
+    if (transition) animateTitles();
+    updateControls();
+  }
+
+  function sceneAt(time) {
+    for (let i = scenes.length - 1; i > 0; i--) {
+      if (time >= scenes[i].start) return i;
+    }
+    return 0;
+  }
+
+  function changeTime(time, animate = false) {
+    const nextPosition = clamp(time, 0, total);
+    const nextIndex = sceneAt(nextPosition);
+    const newScene = nextIndex !== index;
+    cancelCut();
+    const bridge = newScene && animate ? prepareCut(index, nextIndex) : null;
+    position = nextPosition;
+    index = nextIndex;
+    if (playing) lastFrame = performance.now();
+    if (newScene) updateScene(animate);
+    preview = animate && !playing && !motion.matches ? performance.now() : null;
+    if (position >= total) pause();
+    if (animate) {
+      prepareSound();
+      playScore(bridge);
+    } else {
+      stopScore();
+      if (playing) seekDelay = setTimeout(() => playScore(), 100);
+    }
+    updateControls();
+    currentSecond = -1;
+    updateProgress();
+    paint(performance.now());
+    if (playing || preview !== null) schedule();
+  }
+
+  function schedule() {
+    if (frame) return;
+    frame = window.setTimeout(() => loop(performance.now()), motion.matches ? 120 : 16);
+  }
+
+  function loop(now) {
+    frame = 0;
+    if (playing) {
+      if (lastFrame) position = clamp(position + Math.max(0, now - lastFrame) / 1000 * Number(speed.value), 0, total);
+      const nextIndex = sceneAt(position);
+      if (index !== nextIndex) {
+        const bridge = prepareCut(index, nextIndex);
+        index = nextIndex;
+        updateScene(true);
+        playScore(bridge);
+      }
+      if (position >= total) pause();
+      lastFrame = now;
+      updateProgress();
+    }
+    if (preview !== null && now - preview >= 5200) preview = null;
+    const shouldDraw = !motion.matches || now - lastPaint > 220;
+    if ((shouldDraw && (cut || now - lastPaint >= 30)) || (!playing && preview === null)) {
+      paint(now);
+      lastPaint = now;
+    }
+    if (playing || preview !== null) schedule();
+  }
+
+  function pause() {
+    stopScore();
+    for (const animation of titleAnimations) animation.pause();
+    if (frame && preview === null) {
+      clearTimeout(frame);
+      frame = 0;
+    }
+    playing = false;
+    lastFrame = 0;
+    updateControls();
+  }
+
+  function togglePlayback() {
+    if (playing) {
+      pause();
+      return;
+    }
+    if (position >= total) changeTime(0);
+    // Start inside an unfinished wipe instead of snapping back to its first frame.
+    if (preview !== null && cut) {
+      position = scenes[index].start + Math.min((performance.now() - preview) / 1000, cut.duration);
+    } else if (!cut && position === scenes[index].start && !motion.matches) {
+      prepareCut(index, index);
+    }
+    playing = true;
+    preview = null;
+    lastFrame = performance.now();
+    for (const animation of titleAnimations) {
+      animation.playbackRate = Number(speed.value);
+      if (animation.playState === "paused" && animation.currentTime < animation.effect.getComputedTiming().endTime) animation.play();
+    }
+    updateControls();
+    paint(lastFrame);
+    schedule();
+    prepareSound();
+    playScore();
+  }
+
+  function step(direction) {
+    const target = clamp(index + direction, 0, scenes.length - 1);
+    if (target !== index) changeTime(scenes[target].start, true);
+  }
+
+  previous.addEventListener("click", () => step(-1));
+  next.addEventListener("click", () => step(1));
+  play.addEventListener("click", togglePlayback);
+  soundButton.addEventListener("click", () => {
+    audioMuted = !audioMuted;
+    if (!audioMuted) {
+      if (Number(volume.value) === 0) volume.value = String(lastVolume);
+      prepareSound();
+    }
+    updateSoundControls();
+    playScore();
+  });
+  volume.addEventListener("input", () => {
+    const wasMuted = audioMuted;
+    audioMuted = Number(volume.value) === 0;
+    if (audioMuted) stopScore();
+    else {
+      lastVolume = Number(volume.value);
+      prepareSound();
+      if (wasMuted) playScore();
+    }
+    updateSoundControls();
+  });
+  speed.addEventListener("change", () => {
+    if (preview === null) {
+      for (const animation of titleAnimations) animation.playbackRate = Number(speed.value);
+    }
+    if (playing) playScore();
+  });
+  seek.addEventListener("input", () => changeTime(Number(seek.value) / 1000 * total));
+  seek.addEventListener("change", () => { seek.value = String(Math.round(position / total * 1000)); });
+  get("jump-sources").addEventListener("click", () => { sources.open = true; });
+  document.addEventListener("keydown", (event) => {
+    if (event.altKey || event.ctrlKey || event.metaKey || (event.target instanceof Element && event.target.closest("button,a,input,select,summary,textarea"))) return;
+    if (event.key === " " || event.key === "ArrowLeft" || event.key === "ArrowRight") {
+      event.preventDefault();
+      if (event.key === " ") togglePlayback();
+      else step(event.key === "ArrowLeft" ? -1 : 1);
+    }
+  });
+  motion.addEventListener("change", () => {
+    preview = null;
+    cancelCut();
+    paint(performance.now());
+  });
+
+  get("time-total").textContent = timeText(total);
+  updateSoundControls();
+  play.disabled = false;
+  seek.disabled = false;
+  updateScene(false);
+  updateProgress();
+  resizeCanvas();
+  new ResizeObserver(resizeCanvas).observe(canvas);
+})();
+
+  </script>
+</body>
+</html>
